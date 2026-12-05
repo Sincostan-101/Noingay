@@ -458,6 +458,8 @@
   "PronL10n": "data",
   "LES_L10N": "data",
   "LesL10n": "data",
-  "PRON_GL": "data"
+  "PRON_GL": "data",
+  "VOC_GL": "data",
+  "VocL10n": "data"
  }
 }
