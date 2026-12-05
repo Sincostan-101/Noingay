@@ -9,7 +9,7 @@ for f in sorted(glob.glob(os.path.join(root, "tools/les_src/*.json"))):
 # kiểm tra số câu khớp với data/lessons.js
 info = json.loads(subprocess.check_output(["node", "-e", """
 const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);
-vm.runInContext(fs.readFileSync('data/lessons.js','utf8').replace(/^const /gm,'var '),c);
+for(const f of ['lessons','pron','vocab-work'])vm.runInContext(fs.readFileSync('data/'+f+'.js','utf8').replace(/(^|\\*\\/)const /gm,'$1var '),c);
 const o={};for(const L in c.LESSONS)for(const l of c.LESSONS[L])o[l.id]={L,n:l.lines.length,p:l.phrases.length,k:l.notes.length};
 console.log(JSON.stringify(o))"""], cwd=root))
 bad = []
@@ -23,7 +23,7 @@ for i, d in data.items():
 NAMES = {"小王":"Xiao Wang","小张":"Xiao Zhang","小美":"Xiao Mei","小李":"Xiao Li","小林":"Xiao Lin","小陈":"Xiao Chen","小黄":"Xiao Huang","张姐":"Zhang jie","王阿姨":"Auntie Wang"}
 PART = json.loads(subprocess.check_output(["node", "-e", """
 const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);
-vm.runInContext(fs.readFileSync('data/lessons.js','utf8').replace(/^const /gm,'var '),c);
+for(const f of ['lessons','pron','vocab-work'])vm.runInContext(fs.readFileSync('data/'+f+'.js','utf8').replace(/(^|\\*\\/)const /gm,'$1var '),c);
 const o={};for(const l of c.LESSONS.zh)o[l.id]=l.partner;console.log(JSON.stringify(o))"""], cwd=root))
 for i, pt in PART.items():
     if i in data and "pa" not in data[i]["en"] and pt in NAMES: data[i]["en"]["pa"] = NAMES[pt]
