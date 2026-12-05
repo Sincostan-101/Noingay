@@ -27,9 +27,6 @@ const Privacy = {
         </ul>
         <p>Mỗi dịch vụ có chính sách riêng của họ. SFY không bán, không chia sẻ dữ liệu của bạn cho ai.</p></div>
 
-      <div class="priv-card"><h3>🧒 Người học dưới 16 tuổi</h3>
-        <p>Hãy cùng bố mẹ hoặc người giám hộ đọc trang này trước khi dùng micro hoặc tải ảnh lên.</p></div>
-
       <div class="priv-card"><h3>🗑️ Xoá dữ liệu</h3>
         <p>Xoá toàn bộ dữ liệu SFY trên máy này: tên, ảnh, tiến độ, sổ từ, lịch, cài đặt. Không khôi phục được.</p>
         <button class="btn ${armed ? "priv-danger" : "ghost"}" data-act="privwipe">${armed ? "⚠️ Bấm lần nữa để xoá hết" : "🗑️ Xoá toàn bộ dữ liệu trên máy này"}</button>
