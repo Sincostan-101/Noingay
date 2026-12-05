@@ -147,3 +147,10 @@ Web học **giao tiếp** ngoại ngữ cho người Việt. Bắt đầu với 
   - "Chuỗi ngày & mục tiêu" (Today.card): 🔥 số ngày học liên tiếp (ngày có XP từ vựng, có hoạt động trong Lịch sử học trừ Thành tựu, hoặc có bước được xác nhận) và vòng mục tiêu hôm nay. Mỗi bước bài học xác nhận = 1, mỗi 10 XP từ vựng = 1, mỗi bài báo đọc = 1; mục tiêu chọn 3/5/8/12 (store.prefs.goal, mặc định 5).
   - "Bài chưa hoàn thành" (Today.unfinishedCard): bài giao tiếp/công việc/phát âm của ngôn ngữ đang học đã có tiến độ (hoặc bài mở gần nhất) mà chưa xác nhận hoàn thành, mới nhất trước, tối đa 3, mỗi bài có thanh % và nút "Học tiếp →". Chưa có bài dở thì gợi ý bài giao tiếp đầu tiên chưa xong.
   - Trên điện thoại: logo, lời chào, chọn ngôn ngữ (lưới 2×2) thu nhỏ để 2 thẻ này nằm ngay màn hình đầu.
+
+## Ảnh đại diện, khung ảnh và âm lượng nhạc (05/12/2026)
+- Hồ sơ: bấm ảnh đại diện (nút 📷) mở bảng "Đổi ảnh đại diện" (ui.avEdit). Code riêng: features/avatar.js (đối tượng Avatar), features/avatar.css. Lưu ở store.avatar = {kind: letter|emoji|img, emoji, img, bg, frame}.
+  - Ảnh của bạn: chọn ảnh từ máy, cắt vuông giữa, thu về 256×256 JPEG (dataURL, chỉ lưu trên máy). Biểu tượng: 32 emoji. Chữ cái: chữ đầu của tên + 8 màu nền.
+  - 12 khung (Avatar.FRAMES): Không khung, Lá non (mặc định), Bình minh, Nét vẽ mở sẵn; Hoa anh đào (3 ngày liên tiếp), Đồng (1 thành tựu), Bạc (cấp 3), Ngọc bích (10 bài hoàn thành), Vàng (5 thành tựu), Ngọn lửa (7 ngày liên tiếp, có chuyển động), Cầu vồng (500 XP, xoay), Vương miện (cấp 10). Khung khóa hiện xám + điều kiện và tiến độ (Avatar.lock).
+  - Ảnh có khung hiện ở đầu trang Hồ sơ (Avatar.html(96)) và nút Hồ sơ trên thanh đầu trang máy tính (Avatar.html(30)). Số "ngày liên tiếp" trong Hồ sơ giờ dùng Today.streak() (giống trang chủ).
+- Âm lượng nhạc: thanh kéo 0–100, bước 1, hiện số bên cạnh, thanh tô màu theo mức. Lưu store.music.vol (0–1); độ lợi thật = vol² (Sound.curve, tai nghe theo thang lũy thừa nên kéo đều tay), đổi mượt bằng setTargetAtTime. Người dùng cũ được đổi vol = √vol cũ một lần (store.music.volV2) để giữ nguyên độ to.

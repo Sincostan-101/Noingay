@@ -519,6 +519,14 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 .mitem[aria-pressed="true"] b::before{content:"▶ ";color:var(--accent)}
 .mvol{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .mvol input{flex:1;accent-color:var(--accent)}
+/* thanh âm lượng nhạc 0–100 */
+.mvol input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:transparent;cursor:pointer}
+.mvol input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--p,50%),var(--line) var(--p,50%))}
+.mvol input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--line)}
+.mvol input[type=range]::-moz-range-progress{height:6px;border-radius:9px;background:var(--accent)}
+.mvol input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.mvol input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.mvol output{min-width:34px;text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .viz{border:0;background:transparent;padding:2px 4px;border-radius:8px;display:inline-flex;align-items:center;margin-left:2px}
 .viz:hover{background:var(--surface)}
 .viz canvas{width:72px;height:26px;display:block}
@@ -951,6 +959,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 .pk-o.sel{background:var(--accent-soft);color:var(--accent)}
 .pk-o.sel i{background:var(--accent);color:#fff;box-shadow:none;animation:pkSel .35s cubic-bezier(.3,1.6,.5,1)}
 </style>
+<link rel="stylesheet" href="features/avatar.css?v=c461eb43">
 <link rel="stylesheet" href="mobile/mobile.css?v=cddb95b5">
 </head>
 <body>
@@ -963,6 +972,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="i18n/strings.js?v=81e14ff2"></script>
 <script src="data/news.js?v=01a71f6a"></script>
 <script src="data/vocab-topics.js?v=7fce3175"></script>
+<script src="features/avatar.js?v=34ecf663"></script>
 <script src="features/today.js?v=bc5db332"></script>
 <script src="mobile/mobile.js?v=a0d889ae"></script>
 <script>
@@ -1180,6 +1190,8 @@ const SOUNDS = [
   {id:"hz432", name:"Nền 432 Hz", desc:"Hợp âm êm, ngân dài, dựng trên tần số 432 Hz."}
 ];
 store.music = Object.assign({tab:"lofi", vol:0.5, track:0, rate:1, repeat:"all", shuffle:false}, store.music || {});
+/* 05/12/2026: âm lượng đổi sang thang 0–100 theo v²; giữ nguyên độ to cũ cho người đã chỉnh trước đó */
+if(!store.music.volV2){ store.music.vol = Math.sqrt(Math.max(0, Math.min(1, +store.music.vol || 0))); store.music.volV2 = 1; }
 if(!TRACKS[store.music.track]) store.music.track = 0;
 const Sound = {
   ctx:null, master:null, nodes:[], cur:null, bufs:{},
@@ -1189,7 +1201,7 @@ const Sound = {
       const ctx = this.ctx = new C();
       this.analyser = ctx.createAnalyser(); this.analyser.fftSize = 256; this.analyser.smoothingTimeConstant = 0.8;
       this.bus = ctx.createGain();                       /* gom mọi nguồn nhạc */
-      this.vol = ctx.createGain(); this.vol.gain.value = store.music.vol;  /* âm lượng đặt sau dải âm để dải âm không phụ thuộc âm lượng */
+      this.vol = ctx.createGain(); this.vol.gain.value = this.curve(store.music.vol);  /* âm lượng đặt sau dải âm để dải âm không phụ thuộc âm lượng */
       this.bus.connect(this.analyser); this.analyser.connect(this.vol); this.vol.connect(ctx.destination);
       this.master = ctx.createGain(); this.master.connect(this.bus);
     }
@@ -1246,8 +1258,10 @@ const Sound = {
     for(const n of this.nodes){ try{ if(n.stop) n.stop(); }catch(e){} try{ n.disconnect(); }catch(e){} }
     this.nodes = []; this.cur = null; this.out = null;
   },
-  setVol(v){ store.music.vol = v; if(this.vol) this.vol.gain.setTargetAtTime(this.ducked ? v*0.15 : v, this.ctx.currentTime, 0.05); },
-  duck(on){ this.ducked = on; if(this.vol) this.vol.gain.setTargetAtTime(on ? store.music.vol*0.15 : store.music.vol, this.ctx.currentTime, 0.1); }
+  /* thanh kéo 0–100 (lưu 0–1); tai người nghe âm lượng theo thang lũy thừa nên đổi sang độ lợi v², chuyển mượt trong ~80ms */
+  curve(v){ v = Math.max(0, Math.min(1, +v || 0)); return v * v; },
+  setVol(v){ store.music.vol = v; if(this.vol){ const g = this.curve(v) * (this.ducked ? 0.15 : 1), t = this.ctx.currentTime; this.vol.gain.cancelScheduledValues(t); this.vol.gain.setTargetAtTime(g, t, 0.03); } },
+  duck(on){ this.ducked = on; if(this.vol) this.vol.gain.setTargetAtTime(this.curve(store.music.vol) * (on ? 0.15 : 1), this.ctx.currentTime, 0.1); }
 };
 /* Trình phát danh sách lofi: chọn bài, phát lại từ đầu, tua, đổi tốc độ */
 const Player = {
@@ -3036,7 +3050,7 @@ function header(){
     <div class="top-main">
     <h1 class="section-title">${esc(secName(sec))}</h1>
     <div class="topright">
-    <button class="achbtn ${ui.section === "profile" ? "on" : ""}" data-act="section" data-v="profile" title="Hồ sơ: thành tựu và bảng xếp hạng" aria-label="Hồ sơ, đã đạt ${Object.keys(store.ach || {}).length} thành tựu"><span class="achbtn-av" aria-hidden="true">${profInitial()}</span><span class="achbtn-t">Hồ sơ</span><b title="Thành tựu đã đạt">${SECTION_ICONS.achieve}${Object.keys(store.ach || {}).length}</b></button>
+    <button class="achbtn ${ui.section === "profile" ? "on" : ""}" data-act="section" data-v="profile" title="Hồ sơ: thành tựu và bảng xếp hạng" aria-label="Hồ sơ, đã đạt ${Object.keys(store.ach || {}).length} thành tựu"><span class="achbtn-av has-av" aria-hidden="true">${Avatar.html(30)}</span><span class="achbtn-t">Hồ sơ</span><b title="Thành tựu đã đạt">${SECTION_ICONS.achieve}${Object.keys(store.ach || {}).length}</b></button>
     <button class="themebtn" data-act="theme" aria-label="${dark?"Chuyển sang chế độ ban ngày":"Chuyển sang chế độ ban đêm"}">${dark?ICON_SUN+" Ban ngày":ICON_MOON+" Ban đêm"}</button>
     ${musicHtml()}
     ${pomoHtml()}
@@ -3116,7 +3130,8 @@ function musicHtml(){
       <div class="mrate" role="group" aria-label="Tốc độ phát"><span>Tốc độ</span>${RATES.map(r => `<button data-act="mrate" data-v="${r}" aria-pressed="${store.music.rate===r}">${r}×</button>`).join("")}</div>
     </div>`;
   const lofi = TRACKS.map((x, i) => `<button class="mitem mtrack" data-act="mtrack" data-v="${i}" aria-pressed="${ti===i && Player.cur!==null}"><b>${i+1}. ${esc(x.t)}</b><span>${esc(ALBUMS[x.al].name)}</span></button>`).join("");
-  const vol = `<label class="mvol">Âm lượng <input type="range" min="0" max="1" step="0.05" value="${store.music.vol}" data-music-vol aria-label="Âm lượng nhạc nền"></label>`;
+  const vp = Math.round(store.music.vol * 100);
+  const vol = `<label class="mvol">Âm lượng <input type="range" min="0" max="100" step="1" value="${vp}" style="--p:${vp}%" data-music-vol aria-label="Âm lượng nhạc nền"><output data-music-volv>${vp}</output></label>`;
   const snds = SOUNDS.map(x => `<button class="mitem" data-act="sound" data-v="${x.id}" aria-pressed="${Sound.cur===x.id}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></button>`).join("");
   const body = tab === "lofi"
     ? `${now}
@@ -4258,15 +4273,16 @@ function renderProfile(){
   const v = vtState(), lvl = vtLevel(v.xp), L = store.prefs.lang;
   const nAch = Object.keys(store.ach || {}).length, nBadge = Object.keys(v.badges || {}).length;
   return `<section class="prof-head">
-      <div class="prof-av" aria-hidden="true">${profInitial()}</div>
+      <button class="prof-avbtn" data-act="avedit" title="Đổi ảnh đại diện và khung" aria-label="Đổi ảnh đại diện">${Avatar.html(96)}<span class="av-cam" aria-hidden="true">📷</span></button>
       <div class="prof-id"><h2>${esc(v.name || "Người học SFY")}</h2>
         <div class="vt-name"><label>Tên hiển thị <input data-vt-name data-keep="profname" value="${esc(v.name || "")}" maxlength="24" placeholder="Ví dụ: Minh SFY"></label><button class="btn ghost" data-act="vtname">Lưu tên</button></div></div>
       <div class="prof-stats">
         <div><b>${nAch}</b><span>thành tựu</span></div>
         <div><b>${v.xp}</b><span>XP · cấp ${lvl.lv}</span></div>
-        <div><b>🔥 ${vtStreak()}</b><span>ngày liên tiếp</span></div>
+        <div><b>🔥 ${Today.streak()}</b><span>ngày liên tiếp</span></div>
         <div><b>${nBadge}</b><span>huy hiệu</span></div>
       </div></section>
+    ${ui.avEdit ? Avatar.editor() : ""}
     <div class="prof-tabs" role="tablist">
       <button role="tab" data-act="proftab" data-v="ach" aria-selected="${tab === "ach"}">${SECTION_ICONS.achieve} Thành tựu</button>
       <button role="tab" data-act="proftab" data-v="rank" aria-selected="${tab === "rank"}"><span aria-hidden="true">📊</span> Bảng xếp hạng</button>
@@ -4562,7 +4578,7 @@ document.addEventListener("input", (ev) => {
   const hs = ev.target.closest("input[data-home-search]");
   if(hs){ ui.q = hs.value; const r = document.getElementById("searchRes"); if(r) r.innerHTML = searchHtml(ui.q); return; }
   const v = ev.target.closest("input[data-music-vol]");
-  if(v){ Sound.setVol(+v.value); }
+  if(v){ const n = +v.value; Sound.setVol(n / 100); v.style.setProperty("--p", n + "%"); const o = v.parentNode.querySelector("[data-music-volv]"); if(o) o.textContent = n; }
   const sk = ev.target.closest("input[data-music-seek]");
   if(sk){ Player.seeking = true; const d = +sk.max || 0; sk.style.setProperty("--p", d ? (sk.value / d * 100) + "%" : "0%"); document.querySelectorAll("[data-mtime]").forEach(el => { el.textContent = `${fmtTime(+sk.value)} / ${d ? fmtTime(d) : "--:--"}`; }); }
 });
