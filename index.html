@@ -977,7 +977,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="features/cropper.js?v=33852035"></script>
 <script src="features/avatar-bgs.js?v=dc26026e"></script>
 <script src="features/avatar-frames.js?v=8a96ad86"></script>
-<script src="features/avatar.js?v=f954b8c6"></script>
+<script src="features/avatar.js?v=2cbefd0c"></script>
 <script src="features/cover.js?v=b6f8f3db"></script>
 <script src="features/name-color.js?v=725d9e5c"></script>
 <script src="features/today.js?v=bc5db332"></script>
@@ -4282,10 +4282,11 @@ function renderProfile(){
   return `<section class="prof-head">
       ${Cover.banner()}
       <div class="prof-avwrap">
-        <button class="prof-avbtn" data-act="avedit" title="Đổi ảnh đại diện và khung" aria-label="Đổi ảnh đại diện">${Avatar.html(96)}<span class="av-cam" aria-hidden="true">📷</span></button>
+        <button class="prof-avbtn" data-act="avedit" data-v="av" title="Đổi ảnh đại diện và khung" aria-label="Đổi ảnh đại diện">${Avatar.html(96)}<span class="av-cam" aria-hidden="true">📷</span></button>
         <div class="prof-avact">
           <button class="btn small ghost" data-act="avedit" data-v="av">✏️ Chỉnh sửa avatar</button>
           <button class="btn small ghost" data-act="avedit" data-v="bg">🖼️ Chỉnh sửa ảnh nền</button>
+          <button class="btn small ghost" data-act="avedit" data-v="fr">💠 Chỉnh sửa khung</button>
           <button class="btn small ghost" data-act="cvedit">🏞️ Chỉnh sửa ảnh bìa</button>
         </div>
       </div>

@@ -55,24 +55,30 @@ const Avatar = {
         ${a.img ? `<button class="btn ghost" data-act="avuse" data-v="img" ${a.kind === "img" ? "disabled" : ""}>${a.kind === "img" ? "✓ Đang dùng ảnh này" : "Dùng lại ảnh đã tải"}</button><button class="linkbtn" data-act="avdelimg">Xoá ảnh</button>` : ""}
         <p class="ave-note">Ảnh được cắt vuông ở giữa, thu nhỏ còn 256×256 và chỉ lưu trên máy này.</p></div>`;
     if(t === "emoji") body = `<div class="ave-grid">${this.EMOJI.map(e => `<button data-act="avemoji" data-v="${e}" aria-pressed="${a.kind === "emoji" && a.emoji === e}">${e}</button>`).join("")}</div>`;
-    if(t === "letter") body = `<div class="ave-up"><button class="btn ${a.kind === "letter" ? "" : "ghost"}" data-act="avuse" data-v="letter" ${a.kind === "letter" ? "disabled" : ""}>${a.kind === "letter" ? "✓ Đang dùng ảnh mặc định" : "Dùng ảnh mặc định"}</button><p class="ave-note">Ảnh mặc định là chữ cái đầu của tên hiển thị (đổi tên ở phía trên). Chọn nền ở mục Nền bên dưới.</p></div>`;
+    if(t === "letter") body = `<div class="ave-up"><button class="btn ${a.kind === "letter" ? "" : "ghost"}" data-act="avuse" data-v="letter" ${a.kind === "letter" ? "disabled" : ""}>${a.kind === "letter" ? "✓ Đang dùng ảnh mặc định" : "Dùng ảnh mặc định"}</button><p class="ave-note">Ảnh mặc định là chữ cái đầu của tên hiển thị (đổi tên ở phía trên). Đổi nền ở nút "Chỉnh sửa ảnh nền".</p></div>`;
     const frames = this.FRAMES.map(f => { const lk = this.lock(f, st), on = a.frame === f.id;
       return `<button class="ave-fr ${lk ? "locked" : ""}" data-act="avframe" data-v="${f.id}" aria-pressed="${on}" ${lk ? `title="${lk.txt} để mở khóa"` : ""}>
         ${this.html(58, f.id)}<b>${f.name}</b><small>${lk ? `🔒 ${lk.txt} (${lk.cur}/${lk.n})` : on ? "✓ Đang dùng" : "Đã mở"}</small></button>`; }).join("");
     const open = this.FRAMES.filter(f => !this.lock(f, st)).length;
-    return `<section class="ave" aria-label="Đổi ảnh đại diện">
-      <div class="ave-h"><b>Đổi ảnh đại diện</b><button class="btn small" data-act="avclose">Xong</button></div>
-      <div class="ave-top"><div class="ave-prev">${this.html(110)}</div>
-        <div class="ave-side"><div class="seg ave-tabs">${tabs}</div>${body}</div></div>
-      ${`<div class="ave-h2" id="ave-bg"><b>Nền</b></div>
-      <div class="ave-warn"><span aria-hidden="true">⚠️</span><span><b>Lưu ý:</b> ảnh nền chỉ dùng được với avatar có sẵn của web (⭐ Mặc định hoặc 😊 Biểu tượng). Ảnh bạn tự tải lên sẽ che kín nền.${a.kind === "img" ? " Bạn đang dùng ảnh của mình, nên khi chọn nền, avatar sẽ tự chuyển về ảnh Mặc định." : ""}</span></div>
+    /* 3 bảng riêng: "av" ảnh đại diện, "bg" ảnh nền, "fr" khung (ui.avEdit) */
+    const mode = ui.avEdit === "bg" || ui.avEdit === "fr" ? ui.avEdit : "av";
+    const title = {av:"✏️ Chỉnh sửa avatar", bg:"🖼️ Chỉnh sửa ảnh nền", fr:"🖼️ Chỉnh sửa khung"}[mode].replace("🖼️ Chỉnh sửa khung", "💠 Chỉnh sửa khung");
+    let inner = "";
+    if(mode === "av") inner = `<div class="ave-top"><div class="ave-prev">${this.html(110)}</div>
+        <div class="ave-side"><div class="seg ave-tabs">${tabs}</div>${body}</div></div>`;
+    if(mode === "bg") inner = `<div class="ave-top"><div class="ave-prev">${this.html(110)}</div><div class="ave-side">
+      <div class="ave-warn"><span aria-hidden="true">⚠️</span><span><b>Lưu ý:</b> ảnh nền chỉ dùng được với avatar có sẵn của web (⭐ Mặc định hoặc 😊 Biểu tượng). Ảnh bạn tự tải lên sẽ che kín nền.${a.kind === "img" ? " Bạn đang dùng ảnh của mình, nên khi chọn nền, avatar sẽ tự chuyển về ảnh Mặc định." : ""}</span></div></div></div>
+      <div class="ave-h2"><b>Màu trơn</b></div>
       <div class="ave-bgs">${AvBgs.COLORS.map(c => `<button data-act="avbg" data-v="${c.id}" style="--c:${c.id}" aria-pressed="${a.bg === c.id}" aria-label="Màu ${c.id}"></button>`).join("")}</div>
-      <div class="ave-scenes">${AvBgs.SCENES.map(c => `<button data-act="avbg" data-v="${c.id}" aria-pressed="${a.bg === c.id}"><i style="background:${c.css.replace(/"/g, "&quot;")}"></i><small>${c.name}</small></button>`).join("")}</div>`}
-      <div class="ave-h2"><b>Khung ảnh</b><span>Đã mở ${open}/${this.FRAMES.length} · học thêm để mở khung mới</span></div>
-      <div class="ave-frames">${frames}</div>
+      <div class="ave-h2"><b>Ảnh nền</b></div>
+      <div class="ave-scenes">${AvBgs.SCENES.map(c => `<button data-act="avbg" data-v="${c.id}" aria-pressed="${a.bg === c.id}"><i style="background:${c.css.replace(/"/g, "&quot;")}"></i><small>${c.name}</small></button>`).join("")}</div>`;
+    if(mode === "fr") inner = `<div class="ave-top"><div class="ave-prev">${this.html(110)}</div><div class="ave-side"><p class="ave-note">Đã mở ${open}/${this.FRAMES.length} khung. Khung có 🔒 sẽ mở khi bạn học đủ điều kiện ghi bên dưới.</p></div></div>
+      <div class="ave-frames">${frames}</div>`;
+    return `<section class="ave ave-${mode}" aria-label="${title}">
+      <div class="ave-h"><b>${title}</b><button class="btn small" data-act="avclose">Xong</button></div>
+      ${inner}
     </section>`;
   },
-  /* cắt vuông giữa ảnh, thu về 256×256 */
   /* chọn ảnh từ máy → hộp chỉnh khung hình (features/cropper.js) → lưu */
   load(file){
     Cropper.open(file, {aspect:1, round:true, out:[256,256], title:"Chỉnh khung ảnh đại diện"}).then(url => {
@@ -86,8 +92,8 @@ const Avatar = {
     const a = this.get(), v = el.dataset.v;
     if(act === "avedit"){
       /* bấm ảnh: bật/tắt bảng; bấm nút "Chỉnh sửa ảnh đại diện" / "Chỉnh sửa ảnh nền": mở bảng và cuộn tới đúng phần */
-      ui.avEdit = v ? true : !ui.avEdit; if(ui.avEdit) ui.cvEdit = false; if(v === "av") ui.avTab = a.kind; render();
-      if(ui.avEdit){ const e = document.querySelector(v === "bg" ? "#ave-bg" : ".ave"); if(e) e.scrollIntoView({behavior:"smooth", block:"start"}); }
+      const m = v || "av"; ui.avEdit = ui.avEdit === m && !v ? false : m; if(ui.avEdit){ ui.cvEdit = false; if(m === "av") ui.avTab = a.kind; } render();
+      if(ui.avEdit){ const e = document.querySelector(".ave"); if(e) e.scrollIntoView({behavior:"smooth", block:"start"}); }
       return true; }
     if(act === "avclose"){ ui.avEdit = false; render(); return true; }
     if(act === "avtab"){ ui.avTab = v; render(); return true; }

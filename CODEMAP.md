@@ -35,7 +35,7 @@ Tổng: 356 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Ghi âm micro  `[rec]`
 - Ở: index.html · Nếu tách: `speech/recorder.js`
-- Gọi sang: Bài hội thoại (1), Dữ liệu bài học (1)
+- Gọi sang: Dữ liệu bài học (1), Bài hội thoại (1)
 - Khai báo: `SR` :1601, `Rec` :1602
 
 ## Chấm điểm & phân tích phát âm  `[score]`
@@ -55,12 +55,12 @@ Tổng: 356 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Tra từ & sổ từ vựng  `[nb]`
 - Ở: index.html · Nếu tách: `features/notebook.js, features/dict.js`
-- Gọi sang: Lưu trữ & tiện ích chung (17), Tiến độ bài học (8), Dữ liệu bài học (4), Giọng đọc & phiên âm IPA/pinyin (3), Từ vựng theo chủ đề (3), Khung trang & điều hướng (3), Lịch sử học (2), Đa ngôn ngữ giao diện (1), Lịch & kế hoạch (1), Phát âm & khẩu hình (1)
+- Gọi sang: Lưu trữ & tiện ích chung (17), Tiến độ bài học (8), Dữ liệu bài học (4), Từ vựng theo chủ đề (3), Giọng đọc & phiên âm IPA/pinyin (3), Khung trang & điều hướng (3), Lịch sử học (2), Đa ngôn ngữ giao diện (1), Lịch & kế hoạch (1), Phát âm & khẩu hình (1)
 - Khai báo: `Dict` :2235, `NB` :2306, `saveMenu` :2320, `nbSaveTo` :2329, `dictCard` :2334, `WordPop` :2354, `NBT` :2448, `nbState` :2456, `nbWords` :2457, `nbPron` :2461, `renderNotebook` :2462, `nbStart` :2524, `renderNbStudy` :2544, `nbLookup` :2576, `nbAct` :2587
 
 ## Đọc báo song ngữ  `[news]`
 - Ở: data/news.js, index.html · Nếu tách: `features/news.js (bài báo đã tách: data/news.js)`
-- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Tra từ & sổ từ vựng (2), Lịch & kế hoạch (2), Phát âm & khẩu hình (1), Giọng đọc & phiên âm IPA/pinyin (1), Khung trang & điều hướng (1), Lịch sử học (1)
+- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Lịch & kế hoạch (2), Tra từ & sổ từ vựng (2), Phát âm & khẩu hình (1), Giọng đọc & phiên âm IPA/pinyin (1), Khung trang & điều hướng (1), Lịch sử học (1)
 - Khai báo: `NEWS` data/news.js:4, `newsState` :2673, `newsUi` :2674, `newsAll` :2675, `newsTokens` :2676, `renderNews` :2684, `renderNewsArticle` :2709, `renderNewsPaste` :2731, `newsAct` :2743
 
 ## Lịch sử học  `[hist]`
@@ -76,12 +76,12 @@ Tổng: 356 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 ## Khung trang & điều hướng  `[shell]`
 - Ở: index.html · Nếu tách: `app/render.js, app/router.js, app/header.js`
 - Gọi sang: Tiến độ bài học (20), Lưu trữ & tiện ích chung (8), Trang chủ (7), Lịch & kế hoạch (5), Dữ liệu bài học (4), Từ vựng theo chủ đề (3), Lịch sử học (3), Đọc báo song ngữ (3), Thành tựu & hồ sơ (3), Nhạc lofi & âm thanh (3), Phát âm & khẩu hình (2), Giao diện điện thoại & cài ứng dụng (2), Đa ngôn ngữ giao diện (2), Giọng đọc & phiên âm IPA/pinyin (1), Bài hội thoại (1), Pomodoro & chuông (1), Tìm kiếm (1)
-- Khai báo: `LOGO_INTRO` :2940, `menuClear` :2943, `placeBack` :2954, `gateFix` :2978, `histTrack` :2984, `render` :2997, `SECTIONS` :3036, `secName` :3050, `header` :3051, `LANGS` :3068, `ICON_SEARCH` :3075, `searchChip` :3076, `homePlanChip` :3083, `REPEAT_NAMES` :3094, `ICON_GEAR` :3096, `SETG_ITEMS` :3097, `setgHtml` :3104, `fitMenu` :3221, `sidebar` :3223, `Route` :5196
+- Khai báo: `LOGO_INTRO` :2940, `menuClear` :2943, `placeBack` :2954, `gateFix` :2978, `histTrack` :2984, `render` :2997, `SECTIONS` :3036, `secName` :3050, `header` :3051, `LANGS` :3068, `ICON_SEARCH` :3075, `searchChip` :3076, `homePlanChip` :3083, `REPEAT_NAMES` :3094, `ICON_GEAR` :3096, `SETG_ITEMS` :3097, `setgHtml` :3104, `fitMenu` :3221, `sidebar` :3223, `Route` :5197
 
 ## Trang chủ  `[home]`
 - Ở: features/today.js, index.html · Nếu tách: `pages/home.js`
-- Gọi sang: Tiến độ bài học (19), Khung trang & điều hướng (7), Lưu trữ & tiện ích chung (5), Dữ liệu bài học (5), Lịch & kế hoạch (4), Phát âm & khẩu hình (2), Từ vựng theo chủ đề (1), Lịch sử học (1), Hiệu ứng lá rơi (1), Gợi ý lộ trình (1)
-- Khai báo: `Today` features/today.js:9, `renderComing` :3231, `renderHome` :3237, `WORK_SOON` :3262, `renderWorkHome` :3263, `HOME_QUOTES` :4678, `greeting` :4687, `renderLanding` :4688, `SECTION_DESC` :4718, `_I` :4719, `SECTION_ICONS` :4720
+- Gọi sang: Tiến độ bài học (19), Khung trang & điều hướng (7), Lưu trữ & tiện ích chung (5), Dữ liệu bài học (5), Lịch & kế hoạch (4), Phát âm & khẩu hình (2), Từ vựng theo chủ đề (1), Lịch sử học (1), Gợi ý lộ trình (1), Hiệu ứng lá rơi (1)
+- Khai báo: `Today` features/today.js:9, `renderComing` :3231, `renderHome` :3237, `WORK_SOON` :3262, `renderWorkHome` :3263, `HOME_QUOTES` :4679, `greeting` :4688, `renderLanding` :4689, `SECTION_DESC` :4719, `_I` :4720, `SECTION_ICONS` :4721
 
 ## Phát âm & khẩu hình  `[pron]`
 - Ở: index.html · Nếu tách: `pages/pron.js, pages/mouth-anim.js`
@@ -91,32 +91,32 @@ Tổng: 356 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 ## Bài hội thoại  `[les]`
 - Ở: index.html · Nếu tách: `pages/lesson.js`
 - Gọi sang: Tiến độ bài học (36), Lưu trữ & tiện ích chung (20), Giọng đọc & phiên âm IPA/pinyin (19), Chấm điểm & phân tích phát âm (6), Khung trang & điều hướng (6), Dữ liệu bài học (4), Phát âm & khẩu hình (3), Ghi âm micro (1), Từ vựng theo chủ đề (1)
-- Khai báo: `renderLesson` :3771, `lineHtml` :3802, `renderListen` :3814, `speakBlock` :3823, `renderPhrases` :3851, `renderRole` :3870, `renderNotes` :3920, `renderVocab` :3926, `playVocabFrom` :3936, `renderMicStates` :4338, `voicePicker` :4339, `itemByKey` :4348, `sayKey` :4373, `playAllFrom` :4386, `handleResult` :4394, `rpAdvance` :4425
+- Khai báo: `renderLesson` :3771, `lineHtml` :3802, `renderListen` :3814, `speakBlock` :3823, `renderPhrases` :3851, `renderRole` :3870, `renderNotes` :3920, `renderVocab` :3926, `playVocabFrom` :3936, `renderMicStates` :4339, `voicePicker` :4340, `itemByKey` :4349, `sayKey` :4374, `playAllFrom` :4387, `handleResult` :4395, `rpAdvance` :4426
 
 ## Từ vựng theo chủ đề  `[vt]`
 - Ở: data/vocab-topics.js, index.html · Nếu tách: `pages/vocab-topics.js (dữ liệu đã tách: data/vocab-topics.js)`
 - Gọi sang: Lưu trữ & tiện ích chung (11), Tiến độ bài học (11), Phát âm & khẩu hình (7), Dữ liệu bài học (4), Tra từ & sổ từ vựng (2), Bài hội thoại (2), Giọng đọc & phiên âm IPA/pinyin (2), Khung trang & điều hướng (2), Lịch sử học (1)
-- Khai báo: `VT_RAW` data/vocab-topics.js:4, `VT_TOPICS` :3948, `VT_PART` :3963, `vtState` :3964, `vtToday` :3970, `vtWeek` :3971, `vtKey` :3972, `vtStreak` :3973, `vtLevel` :3979, `vtAddXP` :3980, `vtLearned` :3984, `vtTopicDone` :3985, `VT_BADGES` :3986, `vtBadges` :3996, `vtItems` :3997, `vtStats` :3998, `renderVT` :4007, `renderVTTopic` :4028, `vtOrder` :4077, `vtQuizMake` :4078, `renderVTRank` :4087, `BOARD_CFG` :4107, `Board` :4108, `vtAct` :4137, `renderVocabSection` :4328
+- Khai báo: `VT_RAW` data/vocab-topics.js:4, `VT_TOPICS` :3948, `VT_PART` :3963, `vtState` :3964, `vtToday` :3970, `vtWeek` :3971, `vtKey` :3972, `vtStreak` :3973, `vtLevel` :3979, `vtAddXP` :3980, `vtLearned` :3984, `vtTopicDone` :3985, `VT_BADGES` :3986, `vtBadges` :3996, `vtItems` :3997, `vtStats` :3998, `renderVT` :4007, `renderVTTopic` :4028, `vtOrder` :4077, `vtQuizMake` :4078, `renderVTRank` :4087, `BOARD_CFG` :4107, `Board` :4108, `vtAct` :4137, `renderVocabSection` :4329
 
 ## Thành tựu & hồ sơ  `[ach]`
 - Ở: features/avatar-bgs.js, features/avatar-frames.js, features/avatar.js, features/cover.js, features/cropper.js, features/name-color.js, index.html · Nếu tách: `pages/profile.js`
 - Gọi sang: Tiến độ bài học (16), Lưu trữ & tiện ích chung (11), Từ vựng theo chủ đề (9), Trang chủ (5), Khung trang & điều hướng (4), Dữ liệu bài học (2), Lịch sử học (1), Pomodoro & chuông (1)
-- Khai báo: `AvBgs` features/avatar-bgs.js:5, `AvFrames` features/avatar-frames.js:7, `Avatar` features/avatar.js:8, `Cover` features/cover.js:6, `Cropper` features/cropper.js:6, `NameColor` features/name-color.js:5, `ACH_SECS` :4168, `ACH_LANG` :4178, `ACH_LIST` :4179, `achProg` :4196, `achState` :4197, `ACH` :4198, `achCheck` :4200, `achShowNext` :4214, `achSmallIcon` :4240, `achBigIcon` :4251, `profInitial` :4277, `renderProfile` :4278, `renderAchieve` :4307
+- Khai báo: `AvBgs` features/avatar-bgs.js:5, `AvFrames` features/avatar-frames.js:7, `Avatar` features/avatar.js:8, `Cover` features/cover.js:6, `Cropper` features/cropper.js:6, `NameColor` features/name-color.js:5, `ACH_SECS` :4168, `ACH_LANG` :4178, `ACH_LIST` :4179, `achProg` :4196, `achState` :4197, `ACH` :4198, `achCheck` :4200, `achShowNext` :4214, `achSmallIcon` :4240, `achBigIcon` :4251, `profInitial` :4277, `renderProfile` :4278, `renderAchieve` :4308
 
 ## Tìm kiếm  `[search]`
 - Ở: index.html · Nếu tách: `features/search.js`
 - Gọi sang: Dữ liệu bài học (4), Khung trang & điều hướng (2), Lưu trữ & tiện ích chung (1), Tiến độ bài học (1)
-- Khai báo: `normVi` :4634, `SEARCH_IDX` :4635, `buildSearch` :4636, `searchLessons` :4656, `searchHtml` :4669
+- Khai báo: `normVi` :4635, `SEARCH_IDX` :4636, `buildSearch` :4637, `searchLessons` :4657, `searchHtml` :4670
 
 ## Lịch & kế hoạch  `[plan]`
 - Ở: index.html · Nếu tách: `pages/plan.js, ui/picker.js`
 - Gọi sang: Tiến độ bài học (10), Lưu trữ & tiện ích chung (4), Khung trang & điều hướng (3), Hiệu ứng lá rơi (2), Pomodoro & chuông (1)
-- Khai báo: `PLAN_COLORS` :4736, `WD` :4737, `WD_S` :4738, `pad2` :4740, `ymd` :4741, `hhmm` :4742, `pd` :4743, `addDays` :4744, `wdIdx` :4745, `planItems` :4746, `planColor` :4747, `niceDate` :4748, `dayItems` :4749, `chip` :4753, `WEEK_HH` :4757, `renderPlan` :4758, `PRI` :4812, `priOf` :4813, `taskColor` :4814, `taskBadge` :4815, `dayTasks` :4820, `planDayPanel` :4828, `planForm` :4864, `planReadForm` :4882, `Plan` :4888, `pd2m` :4975, `m2hh` :4976, `showToast` :4978, `DRAG_ID` :4983, `PK_CAL` :4991, `PK_CLOCK` :4992, `pkLabel` :4993, `pickerHtml` :4997, `Picker` :5001, `enhanceSelects` :5125
+- Khai báo: `PLAN_COLORS` :4737, `WD` :4738, `WD_S` :4739, `pad2` :4741, `ymd` :4742, `hhmm` :4743, `pd` :4744, `addDays` :4745, `wdIdx` :4746, `planItems` :4747, `planColor` :4748, `niceDate` :4749, `dayItems` :4750, `chip` :4754, `WEEK_HH` :4758, `renderPlan` :4759, `PRI` :4813, `priOf` :4814, `taskColor` :4815, `taskBadge` :4816, `dayTasks` :4821, `planDayPanel` :4829, `planForm` :4865, `planReadForm` :4883, `Plan` :4889, `pd2m` :4976, `m2hh` :4977, `showToast` :4979, `DRAG_ID` :4984, `PK_CAL` :4992, `PK_CLOCK` :4993, `pkLabel` :4994, `pickerHtml` :4998, `Picker` :5002, `enhanceSelects` :5126
 
 ## Hiệu ứng lá rơi  `[leaf]`
 - Ở: index.html · Nếu tách: `ui/leaves.js`
 - Gọi sang: Lưu trữ & tiện ích chung (1)
-- Khai báo: `LEAF_SVG` :5138, `LEAF_COLORS` :5139, `Leaves` :5140, `leafBurst` :5172
+- Khai báo: `LEAF_SVG` :5139, `LEAF_COLORS` :5140, `Leaves` :5141, `leafBurst` :5173
 
 ## Giao diện điện thoại & cài ứng dụng  `[mobile]`
 - Ở: mobile/mobile.js · Nếu tách: `đã tách: mobile/mobile.js, mobile/mobile.css, sw.js, manifest.webmanifest`
