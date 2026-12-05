@@ -962,6 +962,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <link rel="stylesheet" href="features/avatar.css?v=ebb82cd3">
 <link rel="stylesheet" href="features/cover.css?v=4a9986f0">
 <link rel="stylesheet" href="features/cropper.css?v=783364c6">
+<link rel="stylesheet" href="features/pron-ex.css?v=eea1d04b">
 <link rel="stylesheet" href="mobile/mobile.css?v=e6d6006d">
 </head>
 <body>
@@ -981,6 +982,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="features/cover.js?v=918d5119"></script>
 <script src="features/name-color.js?v=1d73f5fd"></script>
 <script src="features/prof-edit.js?v=57f32993"></script>
+<script src="features/pron-ex.js?v=6b1e11b4"></script>
 <script src="features/today.js?v=bc5db332"></script>
 <script src="mobile/mobile.js?v=a0d889ae"></script>
 <script>
@@ -3356,8 +3358,8 @@ function renderPronListen(lesson, lang){
   const p = pprog(lesson.id);
   const cards = lesson.sounds.map((s, i) => `<div class="snd">
       <div class="snd-head"><span class="sym">${esc(s.s)}</span><span class="snd-vn">${esc(s.vn)}</span>${p.listen[i]?'<span class="pill good">Đã nghe</span>':""}</div>
-      <div class="exs">${s.ex.map((e,k) => exBtn(e, lang, `X${i}_${k}`)).join("")}</div></div>`).join("");
-  return `<div class="status">Bấm từng từ ví dụ để nghe âm nằm trong từ. Bật “Đọc chậm” để nghe rõ hơn. Nghe ít nhất một từ ví dụ là xong bước này.</div>
+      ${PronEx.card(s, i, lang)}</div>`).join("");
+  return `<div class="status">Nghe lần lượt từng từ ví dụ: bấm ▶ để nghe, nghe xong bấm "Tiếp theo" để sang từ khác. Bật “Đọc chậm” để nghe rõ hơn. Nghe ít nhất một từ ví dụ là xong bước này.</div>
     <div class="list">${cards}</div>
     <div class="next"><button class="btn ghost" data-act="step" data-v="1">Tiếp: Khẩu hình →</button></div>`;
 }

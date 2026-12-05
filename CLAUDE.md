@@ -174,3 +174,4 @@ Web học **giao tiếp** ngoại ngữ cho người Việt. Bắt đầu với 
 - Chạy lại: clone repo vào thư mục riêng, `bash scripts/scan.sh <thư mục SFY>`, đọc references/00-triage.md rồi checklist áp dụng.
 
 - Phần Phát âm không hiện bảng tra từ WordPop (05/12/2026, theo yêu cầu): WordPop.open() bỏ qua khi ui.section === "pron"; bấm từ ví dụ chỉ để nghe.
+- Bước "Nghe âm" của bài Phát âm (05/12/2026): từ ví dụ hiện từng từ một (features/pron-ex.js, PronEx; pron-ex.css). Từ to ở giữa, "1/10" + chấm tiến độ (bấm chấm để nhảy); nghe xong từ (sau khi đọc hết, ui.playingKey trống) mới hiện "Tiếp theo →", bấm thì sang từ kế và tự phát; có "← Trước"; từ cuối có "↺ Nghe lại từ đầu". ui.exIdx[âm] = vị trí, ui.exHeard[key] = đã nghe. Bước Khẩu hình vẫn hiện đủ 10 từ.

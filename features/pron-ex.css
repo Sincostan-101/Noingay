@@ -1,0 +1,20 @@
+/* ===================== TỪ VÍ DỤ TỪNG TỪ MỘT — xem features/pron-ex.js ===================== */
+.pex{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 4px}
+.pex-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.pex-n{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.pex-dots{display:flex;gap:6px;flex-wrap:wrap}
+.pex-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:transparent;padding:0;cursor:pointer}
+.pex-dot.ok{background:var(--accent-soft);border-color:var(--accent)}
+.pex-dot.on{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
+.pex-word .ex{padding:16px 22px 16px 16px;border-radius:18px;gap:14px;min-width:220px;justify-content:center;animation:pexIn .25s ease}
+@keyframes pexIn{from{opacity:0;transform:translateX(16px)}}
+.pex-word .ex .t{font-size:30px;font-weight:700}
+.pex-word .ex .exp{width:52px;height:52px}
+.pex-word .ex .exp svg{width:22px;height:22px}
+.pex-word .ex .vi{font-size:15px}
+.pex-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:420px}
+.pex-hint{font-size:13px;color:var(--muted);margin-left:auto}
+.pex-next{margin-left:auto;animation:pexPop .3s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pexPop{from{transform:scale(.8);opacity:0}}
+.pex-word .ex .ex-b{font-size:26px;line-height:1.25}
+.pex-word .ex .ex-b .vi{font-size:15px}
