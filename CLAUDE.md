@@ -7,7 +7,7 @@ Web học **giao tiếp** ngoại ngữ cho người Việt. Bắt đầu với 
 - Code: `index.html` (khung, CSS, logic) + dữ liệu tách riêng trong `data/` (bài học, phát âm, từ vựng, IPA, báo, từ vựng chủ đề) và `i18n/strings.js` (câu dịch giao diện). Các file dữ liệu là script thường, nạp trước script chính, khai báo `const` dùng chung (không cần máy chủ, không cần build).
 - Sửa nội dung bài học, từ vựng, bản dịch: sửa trong `data/` hoặc `i18n/`, không sửa index.html.
 - **Quy tắc dịch (05/12/2026, theo yêu cầu):** mỗi khi làm tính năng mới hoặc thêm chữ giao diện, phải thêm luôn bản dịch tiếng Anh và tiếng Trung vào `i18n/strings.js` (I18N_DICT cho câu cố định, I18N_RX cho câu có số/tên) trong cùng lần sửa, rồi kiểm tra bằng giao diện English: quét text node còn dấu tiếng Việt. Chỉ nội dung bài học được phép còn tiếng Việt.
-- Trước mỗi lần đẩy lên: chạy `python3 tools/codemap.py` (cập nhật CODEMAP.md và mã `?v=` để trình duyệt tải bản mới). Hàm mới: gán nhóm trong `tools/modules.json`.
+- Trước mỗi lần đẩy lên: chạy `python3 tools/bump_v.py` (cập nhật ?v= cho mọi file .js/.css; quên bước này thì trình duyệt giữ bản cũ, như lỗi khung avatar 05/12/2026) rồi `python3 tools/codemap.py` (cập nhật CODEMAP.md và mã `?v=` để trình duyệt tải bản mới). Hàm mới: gán nhóm trong `tools/modules.json`.
 - Mỗi lần sửa xong: commit lên nhánh `gh-pages` là web tự cập nhật sau khoảng 1 phút.
 
 ## Định hướng sản phẩm
