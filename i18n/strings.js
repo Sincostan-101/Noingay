@@ -675,7 +675,7 @@ Object.assign(I18N_DICT, {
   /* từ ví dụ từng từ */
   "Nghe lần lượt từng từ ví dụ: bấm ▶ để nghe, nghe xong bấm \"Tiếp theo\" để sang từ khác. Bật “Đọc chậm” để nghe rõ hơn. Nghe ít nhất một từ ví dụ là xong bước này.": ["Listen to the example words one by one: press ▶ to listen, then \"Next\" to move on. Turn on “Slow” to hear more clearly. Listening to at least one example finishes this step.", "逐个听例词：按 ▶ 收听，听完按“下一个”。开启“慢速”听得更清楚。听至少一个例词即完成这一步。"],
   "Bấm ▶ để nghe từ này": ["Press ▶ to hear this word", "按 ▶ 听这个词"], "🔊 Đang đọc…": ["🔊 Playing…", "🔊 正在朗读…"],
-  "Tiếp theo →": ["Next →", "下一个 →"],
+  "Tiếp theo →": ["Next →", "下一个 →"], "Lỗi hay gặp:": ["Common mistake:", "常见错误："],
   "Nghe hết hội thoại, nói thử từng câu then chốt và đóng vai xong để xác nhận hoàn thành bài.": ["Listen to the whole dialogue, try every key phrase and finish the role-play to confirm the lesson.", "听完整段对话、试说每个关键句并完成角色扮演，即可确认完成本课。"],
   "Nghe đủ các âm, làm phần Phân biệt và nói thử từng từ để xác nhận hoàn thành bài.": ["Listen to every sound, do the tell-apart quiz and try each word to confirm the lesson.", "听完所有音、完成辨音练习并试说每个词，即可确认完成本课。"],
   "Nghe từng từ, nghe xong bấm \"Tiếp theo\" để sang từ khác.": ["Listen word by word, then press \"Next\" to move on.", "逐个听词，听完按“下一个”。"], "← Trước": ["← Back", "← 上一个"], "↺ Nghe lại từ đầu": ["↺ Start over", "↺ 从头再听"]

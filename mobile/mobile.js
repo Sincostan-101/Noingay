@@ -84,7 +84,7 @@ const Mobile = {
     const segs = Array.from({length: n}, (_, i) => `<i class="${stepConf(les, kind, i) ? "ok" : ""} ${ui.step === i ? "cur" : ""}"></i>`).join("");
     const bar = document.createElement("div"); bar.className = "mles";
     bar.innerHTML = `<button class="mles-x" data-act="home" aria-label="Thoát bài, về danh sách bài" title="Về danh sách bài">${this.ICON_X}</button>
-      <div class="mles-mid"><b>${esc(pron ? les.title + " · " + les.sub : les.title)}</b><span class="mles-steps" aria-label="Bước ${ui.step + 1}/${n}: ${esc(names[ui.step] || "")}">${segs}</span></div>
+      <div class="mles-mid"><b>${esc(les.title)}</b><span class="mles-steps" aria-label="Bước ${ui.step + 1}/${n}: ${esc(names[ui.step] || "")}">${segs}</span></div>
       <span class="mles-n">${ui.step + 1}/${n}</span>`;
     main.prepend(bar);
   },

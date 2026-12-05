@@ -72,7 +72,7 @@ const Today = {
   unfinishedCard(){
     const L = store.prefs.lang, list = this.unfinished(L), max = 3;
     const row = it => {
-      const l = it.les, name = it.kind === "pron" ? l.title + " · " + l.sub : l.title;
+      const l = it.les, name = l.title;
       const where = it.kind === "pron" ? "Phát âm" : l.work ? "Công việc" : "Giao tiếp";
       return `<div class="unf-row">
         <span class="unf-t"><b>${esc(name)}</b><small>${where} · ${it.pc}%</small><span class="lprog-b"><i style="width:${it.pc}%"></i></span></span>
