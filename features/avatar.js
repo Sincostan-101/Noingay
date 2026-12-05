@@ -7,7 +7,6 @@
    Kiểu dáng ở features/avatar.css. Nạp trước script chính. */
 const Avatar = {
   EMOJI: ["🦊","🐼","🐱","🐶","🐰","🦉","🐸","🐯","🦁","🐨","🐧","🐢","🐳","🦄","🐝","🦋","🌱","🌻","🍀","🌵","🌸","🍊","☕","📚","🎧","🎨","⚽","🎮","🚀","⭐","🌙","🔥"],
-  BGS: ["#2f7d4f","#3b82f6","#e5484d","#f59e0b","#8b5cf6","#14b8a6","#db2777","#475569"],
   FRAMES: [
     {id:"none", name:"Không khung"},
     {id:"leaf", name:"Lá non"},
@@ -22,7 +21,7 @@ const Avatar = {
     {id:"rainbow", name:"Cầu vồng", need:{xp:500}},
     {id:"crown", name:"Vương miện", need:{lv:10}}
   ],
-  get(){ const a = store.avatar = store.avatar || {}; if(!a.kind) a.kind = "letter"; if(!a.bg) a.bg = this.BGS[0]; if(!a.frame) a.frame = "leaf"; return a; },
+  get(){ const a = store.avatar = store.avatar || {}; if(!a.kind) a.kind = "letter"; if(!a.bg) a.bg = AvBgs.COLORS[0].id; if(!a.frame) a.frame = "leaf"; if(!a.bgV2){ if(a.kind === "emoji") a.bg = "#c8e8c6"; a.bgV2 = 1; } return a; },
   stats(){
     const v = vtState();
     const les = Object.values(store.progress || {}).filter(p => p && p.done).length + Object.values(store.pron || {}).filter(p => p && p.done).length;
@@ -42,21 +41,21 @@ const Avatar = {
     if(a.kind === "emoji" && a.emoji) return `<span class="av-emo">${a.emoji}</span>`;
     return name ? `<span class="av-let">${esc(name[0].toUpperCase())}</span>` : SECTION_ICONS.profile;
   },
-  bgOf(a){ return a.kind === "img" ? "transparent" : a.kind === "emoji" ? "var(--accent-soft)" : a.bg; },
+  bgOf(a){ return a.kind === "img" ? "transparent" : AvBgs.css(a.bg); },
   html(px, frame){
     const a = this.get(), fr = frame || a.frame;
-    return `<span class="av fr-${fr}" style="--s:${px}px"><span class="av-in" style="--avbg:${this.bgOf(a)}">${this.inner()}</span>${fr === "none" ? "" : AvFrames.svg(fr)}</span>`;
+    return `<span class="av fr-${fr}" style="--s:${px}px"><span class="av-in" style="--avbg:${this.bgOf(a).replace(/"/g, "&quot;")};--avink:${AvBgs.ink(a.bg)}">${this.inner()}</span>${fr === "none" ? "" : AvFrames.svg(fr)}</span>`;
   },
   editor(){
-    const a = this.get(), st = this.stats(), t = ui.avTab || "img";
-    const tabs = [["img","🖼️ Ảnh của bạn"],["emoji","😊 Biểu tượng"],["letter","🔤 Chữ cái"]].map(([k, n]) => `<button data-act="avtab" data-v="${k}" aria-pressed="${t === k}">${n}</button>`).join("");
+    const a = this.get(), st = this.stats(), t = ui.avTab || a.kind || "letter";
+    const tabs = [["letter","⭐ Mặc định"],["emoji","😊 Biểu tượng"],["img","🖼️ Ảnh của bạn"]].map(([k, n]) => `<button data-act="avtab" data-v="${k}" aria-pressed="${t === k}">${n}</button>`).join("");
     let body = "";
     if(t === "img") body = `<div class="ave-up">
         <label class="btn"><input type="file" accept="image/*" data-avfile hidden>📷 Chọn ảnh từ máy</label>
         ${a.img ? `<button class="btn ghost" data-act="avuse" data-v="img" ${a.kind === "img" ? "disabled" : ""}>${a.kind === "img" ? "✓ Đang dùng ảnh này" : "Dùng lại ảnh đã tải"}</button><button class="linkbtn" data-act="avdelimg">Xoá ảnh</button>` : ""}
         <p class="ave-note">Ảnh được cắt vuông ở giữa, thu nhỏ còn 256×256 và chỉ lưu trên máy này.</p></div>`;
     if(t === "emoji") body = `<div class="ave-grid">${this.EMOJI.map(e => `<button data-act="avemoji" data-v="${e}" aria-pressed="${a.kind === "emoji" && a.emoji === e}">${e}</button>`).join("")}</div>`;
-    if(t === "letter") body = `<p class="ave-note">Dùng chữ cái đầu của tên hiển thị. Chọn màu nền:</p><div class="ave-bgs">${this.BGS.map(c => `<button data-act="avbg" data-v="${c}" style="--c:${c}" aria-pressed="${a.kind === "letter" && a.bg === c}" aria-label="Màu ${c}"></button>`).join("")}</div>`;
+    if(t === "letter") body = `<div class="ave-up"><button class="btn ${a.kind === "letter" ? "" : "ghost"}" data-act="avuse" data-v="letter" ${a.kind === "letter" ? "disabled" : ""}>${a.kind === "letter" ? "✓ Đang dùng ảnh mặc định" : "Dùng ảnh mặc định"}</button><p class="ave-note">Ảnh mặc định là chữ cái đầu của tên hiển thị (đổi tên ở phía trên). Chọn nền ở mục Nền bên dưới.</p></div>`;
     const frames = this.FRAMES.map(f => { const lk = this.lock(f, st), on = a.frame === f.id;
       return `<button class="ave-fr ${lk ? "locked" : ""}" data-act="avframe" data-v="${f.id}" aria-pressed="${on}" ${lk ? `title="${lk.txt} để mở khóa"` : ""}>
         ${this.html(58, f.id)}<b>${f.name}</b><small>${lk ? `🔒 ${lk.txt} (${lk.cur}/${lk.n})` : on ? "✓ Đang dùng" : "Đã mở"}</small></button>`; }).join("");
@@ -65,6 +64,9 @@ const Avatar = {
       <div class="ave-h"><b>Đổi ảnh đại diện</b><button class="btn small" data-act="avclose">Xong</button></div>
       <div class="ave-top"><div class="ave-prev">${this.html(110)}</div>
         <div class="ave-side"><div class="seg ave-tabs">${tabs}</div>${body}</div></div>
+      ${a.kind === "img" ? "" : `<div class="ave-h2"><b>Nền</b><span>Dùng cho ảnh mặc định và biểu tượng</span></div>
+      <div class="ave-bgs">${AvBgs.COLORS.map(c => `<button data-act="avbg" data-v="${c.id}" style="--c:${c.id}" aria-pressed="${a.bg === c.id}" aria-label="Màu ${c.id}"></button>`).join("")}</div>
+      <div class="ave-scenes">${AvBgs.SCENES.map(c => `<button data-act="avbg" data-v="${c.id}" aria-pressed="${a.bg === c.id}"><i style="background:${c.css.replace(/"/g, "&quot;")}"></i><small>${c.name}</small></button>`).join("")}</div>`}
       <div class="ave-h2"><b>Khung ảnh</b><span>Đã mở ${open}/${this.FRAMES.length} · học thêm để mở khung mới</span></div>
       <div class="ave-frames">${frames}</div>
     </section>`;
@@ -91,8 +93,8 @@ const Avatar = {
     if(act === "avclose"){ ui.avEdit = false; render(); return true; }
     if(act === "avtab"){ ui.avTab = v; render(); return true; }
     if(act === "avemoji"){ a.kind = "emoji"; a.emoji = v; saveStore(); render(); return true; }
-    if(act === "avbg"){ a.kind = "letter"; a.bg = v; saveStore(); render(); return true; }
-    if(act === "avuse"){ a.kind = "img"; saveStore(); render(); return true; }
+    if(act === "avbg"){ a.bg = v; saveStore(); render(); return true; }
+    if(act === "avuse"){ a.kind = v || "img"; saveStore(); render(); return true; }
     if(act === "avdelimg"){ delete a.img; if(a.kind === "img") a.kind = "letter"; saveStore(); render(); return true; }
     if(act === "avframe"){ const f = this.FRAMES.find(x => x.id === v), lk = f && this.lock(f);
       if(lk){ toast(`🔒 ${lk.txt} để mở khung "${f.name}" (hiện ${lk.cur}/${lk.n})`); return true; }

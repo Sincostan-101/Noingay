@@ -1,10 +1,10 @@
 /* ===================== ẢNH ĐẠI DIỆN VÀ KHUNG — xem features/avatar.js ===================== */
 .av{--s:72px;position:relative;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:50%;isolation:isolate}
 .av::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1}
-.av-in{position:absolute;inset:calc(var(--s) * .09);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--avbg,var(--btn));color:#fff}
+.av-in{position:absolute;inset:calc(var(--s) * .09);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--avbg,var(--btn));background-size:cover;background-position:center;color:#fff}
 .av-in img{width:100%;height:100%;object-fit:cover;display:block}
 .av-in svg{width:52%;height:52%;color:var(--btn-ink)}
-.av-let{font-weight:800;font-size:calc(var(--s) * .4);line-height:1}
+.av-let{color:var(--avink,#fff);text-shadow:0 1px 2px rgba(0,0,0,.18);font-weight:800;font-size:calc(var(--s) * .4);line-height:1}
 .av-emo{font-size:calc(var(--s) * .48);line-height:1}
 .av::after{position:absolute;line-height:1;pointer-events:none;font-size:calc(var(--s) * .26)}
 
@@ -20,6 +20,31 @@
 .av-twinkle{transform-box:fill-box;transform-origin:center;animation:avTw 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
 .av-fall{animation:avFall 5s linear infinite;animation-delay:var(--d,0s)}
 @keyframes avSpin{to{transform:rotate(360deg)}}
+.av-orb{transform-box:view-box;transform-origin:50px 50px}
+.av-rot-slow{animation:avSpin 36s linear infinite}
+.av-sheen{animation:avSpin 5s linear infinite}
+.av-pen{animation:avSpin 9s linear infinite}
+.av-breeze{animation:avBreeze 4s ease-in-out infinite alternate}
+.av-breathe{animation:avBreathe 3.2s ease-in-out infinite}
+.av-bob{animation:avBob 2.8s ease-in-out infinite}
+.av-drift{animation:avDrift 5s ease-in-out infinite alternate}
+.av-sway{transform-box:fill-box;transform-origin:20% 100%;animation:avSway 2.6s ease-in-out infinite alternate}
+.av-swing{transform-box:view-box;transform-origin:50px 99px;animation:avSwing 3s ease-in-out infinite}
+.av-twirl{transform-box:fill-box;transform-origin:center;animation:avTwirl 4s ease-in-out infinite}
+.av-pulse{transform-box:fill-box;transform-origin:center;animation:avPulse 1.4s ease-in-out infinite}
+.av-gl{animation:avGlow 2.2s ease-in-out infinite}
+.av-boil{opacity:0;animation:avBoil .6s steps(1) infinite;animation-delay:var(--d,0s)}
+@keyframes avBreeze{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes avBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes avBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes avDrift{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+@keyframes avSway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes avSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes avTwirl{0%,70%{transform:rotate(0) scale(1)}85%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes avPulse{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+@keyframes avGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45) drop-shadow(0 0 2px #93c5fd)}}
+.av-boil.av-b0{opacity:1}
+@keyframes avBoil{0%{opacity:1}33.3%{opacity:0}}
 @keyframes avFlick{0%{transform:scale(1,1)}50%{transform:scale(.9,1.12) skewX(3deg)}100%{transform:scale(1.05,.92) skewX(-3deg)}}
 @keyframes avEmber{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
 @keyframes avTw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:1}}
@@ -63,3 +88,8 @@
 .ave-fr:hover{border-color:var(--accent)}
 
 @media (max-width:700px){.ave-frames{grid-template-columns:repeat(3,1fr);gap:8px}.ave-fr{padding:12px 4px 8px}.ave{padding:14px}.ave-prev{padding:4px}}
+.ave-scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.ave-scenes button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 4px;font:inherit;cursor:pointer}
+.ave-scenes i{width:48px;height:48px;border-radius:50%;background-size:cover!important;background-position:center!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.ave-scenes small{font-size:11.5px;font-weight:600}
+.ave-scenes button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft)}
