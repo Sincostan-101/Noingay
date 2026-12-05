@@ -64,7 +64,7 @@ const Avatar = {
       <div class="ave-h"><b>Đổi ảnh đại diện</b><button class="btn small" data-act="avclose">Xong</button></div>
       <div class="ave-top"><div class="ave-prev">${this.html(110)}</div>
         <div class="ave-side"><div class="seg ave-tabs">${tabs}</div>${body}</div></div>
-      ${a.kind === "img" ? "" : `<div class="ave-h2"><b>Nền</b><span>Dùng cho ảnh mặc định và biểu tượng</span></div>
+      ${`<div class="ave-h2" id="ave-bg"><b>Nền</b><span>${a.kind === "img" ? "Bạn đang dùng ảnh của mình nên nền bị ảnh che. Chọn nền sẽ chuyển về ảnh Mặc định." : "Dùng cho ảnh mặc định và biểu tượng"}</span></div>
       <div class="ave-bgs">${AvBgs.COLORS.map(c => `<button data-act="avbg" data-v="${c.id}" style="--c:${c.id}" aria-pressed="${a.bg === c.id}" aria-label="Màu ${c.id}"></button>`).join("")}</div>
       <div class="ave-scenes">${AvBgs.SCENES.map(c => `<button data-act="avbg" data-v="${c.id}" aria-pressed="${a.bg === c.id}"><i style="background:${c.css.replace(/"/g, "&quot;")}"></i><small>${c.name}</small></button>`).join("")}</div>`}
       <div class="ave-h2"><b>Khung ảnh</b><span>Đã mở ${open}/${this.FRAMES.length} · học thêm để mở khung mới</span></div>
@@ -89,11 +89,15 @@ const Avatar = {
   },
   act(act, el){
     const a = this.get(), v = el.dataset.v;
-    if(act === "avedit"){ ui.avEdit = !ui.avEdit; render(); if(ui.avEdit){ const e = document.querySelector(".ave"); if(e) e.scrollIntoView({behavior:"smooth", block:"start"}); } return true; }
+    if(act === "avedit"){
+      /* bấm ảnh: bật/tắt bảng; bấm nút "Chỉnh sửa ảnh đại diện" / "Chỉnh sửa ảnh nền": mở bảng và cuộn tới đúng phần */
+      ui.avEdit = v ? true : !ui.avEdit; if(v === "av") ui.avTab = a.kind; render();
+      if(ui.avEdit){ const e = document.querySelector(v === "bg" ? "#ave-bg" : ".ave"); if(e) e.scrollIntoView({behavior:"smooth", block:"start"}); }
+      return true; }
     if(act === "avclose"){ ui.avEdit = false; render(); return true; }
     if(act === "avtab"){ ui.avTab = v; render(); return true; }
     if(act === "avemoji"){ a.kind = "emoji"; a.emoji = v; saveStore(); render(); return true; }
-    if(act === "avbg"){ a.bg = v; saveStore(); render(); return true; }
+    if(act === "avbg"){ a.bg = v; if(a.kind === "img"){ a.kind = "letter"; ui.avTab = "letter"; } saveStore(); render(); return true; }
     if(act === "avuse"){ a.kind = v || "img"; saveStore(); render(); return true; }
     if(act === "avdelimg"){ delete a.img; if(a.kind === "img") a.kind = "letter"; saveStore(); render(); return true; }
     if(act === "avframe"){ const f = this.FRAMES.find(x => x.id === v), lk = f && this.lock(f);

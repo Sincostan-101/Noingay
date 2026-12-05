@@ -959,7 +959,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 .pk-o.sel{background:var(--accent-soft);color:var(--accent)}
 .pk-o.sel i{background:var(--accent);color:#fff;box-shadow:none;animation:pkSel .35s cubic-bezier(.3,1.6,.5,1)}
 </style>
-<link rel="stylesheet" href="features/avatar.css?v=c103f225">
+<link rel="stylesheet" href="features/avatar.css?v=ebb82cd3">
 <link rel="stylesheet" href="mobile/mobile.css?v=cddb95b5">
 </head>
 <body>
@@ -974,7 +974,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="data/vocab-topics.js?v=7fce3175"></script>
 <script src="features/avatar-bgs.js?v=dc26026e"></script>
 <script src="features/avatar-frames.js?v=8a96ad86"></script>
-<script src="features/avatar.js?v=4e5b3230"></script>
+<script src="features/avatar.js?v=fc45825d"></script>
 <script src="features/today.js?v=bc5db332"></script>
 <script src="mobile/mobile.js?v=a0d889ae"></script>
 <script>
@@ -4275,7 +4275,13 @@ function renderProfile(){
   const v = vtState(), lvl = vtLevel(v.xp), L = store.prefs.lang;
   const nAch = Object.keys(store.ach || {}).length, nBadge = Object.keys(v.badges || {}).length;
   return `<section class="prof-head">
-      <button class="prof-avbtn" data-act="avedit" title="Đổi ảnh đại diện và khung" aria-label="Đổi ảnh đại diện">${Avatar.html(96)}<span class="av-cam" aria-hidden="true">📷</span></button>
+      <div class="prof-avwrap">
+        <button class="prof-avbtn" data-act="avedit" title="Đổi ảnh đại diện và khung" aria-label="Đổi ảnh đại diện">${Avatar.html(96)}<span class="av-cam" aria-hidden="true">📷</span></button>
+        <div class="prof-avact">
+          <button class="btn small ghost" data-act="avedit" data-v="av">✏️ Chỉnh sửa avatar</button>
+          <button class="btn small ghost" data-act="avedit" data-v="bg">🖼️ Chỉnh sửa ảnh nền</button>
+        </div>
+      </div>
       <div class="prof-id"><h2>${esc(v.name || "Người học SFY")}</h2>
         <div class="vt-name"><label>Tên hiển thị <input data-vt-name data-keep="profname" value="${esc(v.name || "")}" maxlength="24" placeholder="Ví dụ: Minh SFY"></label><button class="btn ghost" data-act="vtname">Lưu tên</button></div></div>
       <div class="prof-stats">

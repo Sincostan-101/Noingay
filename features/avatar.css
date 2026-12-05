@@ -93,3 +93,11 @@
 .ave-scenes i{width:48px;height:48px;border-radius:50%;background-size:cover!important;background-position:center!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .ave-scenes small{font-size:11.5px;font-weight:600}
 .ave-scenes button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft)}
+/* hàng ảnh đại diện + 2 nút chỉnh sửa bên phải; nút Lưu tên cao bằng ô tên */
+.prof-avwrap{display:flex;align-items:center;gap:14px;flex:none}
+.prof-avact{display:flex;flex-direction:column;gap:8px}
+.prof-avact .btn{white-space:nowrap;justify-content:flex-start}
+.prof-id .vt-name input{height:40px;box-sizing:border-box;padding:0 12px}
+.prof-id .vt-name .btn{height:40px;box-sizing:border-box;padding:0 16px;font-size:14px;display:inline-flex;align-items:center}
+@media (max-width:700px){.prof-avwrap{width:100%}.prof-avact{flex:1;min-width:0}.prof-avact .btn{white-space:normal;text-align:left}.prof-id .vt-name label{flex:1;min-width:0}.prof-id .vt-name input{width:100%}}
+#ave-bg,.ave{scroll-margin-top:76px}
