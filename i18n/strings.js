@@ -607,3 +607,98 @@ Object.assign(I18N_DICT, {"✓ Đã ghi nhận hoàn thành bài": ["✓ Lesson 
   "Nghe đủ các âm, làm phần Phân biệt và nói mỗi từ từ 50 điểm để xác nhận hoàn thành bài.": ["Listen to every sound, do the tell-apart quiz and score 50+ on each word to confirm the lesson.", "听完所有音、完成辨音并且每个词至少 50 分，即可确认完成本课。"]});
 Object.assign(I18N_DICT, {"✓ Đã ghi nhận xong bước này": ["✓ Step marked as done", "✓ 已记录完成此步骤"]});
 I18N_RX.unshift([/^✓ Xác nhận xong · (.+)$/, (m, x) => ["✓ Confirm done · " + I18N.t(x), "✓ 确认完成 · " + I18N.t(x)]], [/^Tiến độ (\d+)%$/, "Progress $1%", "进度 $1%"]);
+
+/* ===== 05/12/2026: giao diện điện thoại, trang chủ (Today), hồ sơ (avatar, khung, nền, ảnh bìa, màu tên), chỉnh khung hình, từ ví dụ từng từ ===== */
+Object.assign(I18N_DICT, {
+  /* điện thoại */
+  "Học": ["Learn", "学习"], "Học gì hôm nay?": ["What to learn today?", "今天学什么？"], "Chọn mục học": ["Choose a section", "选择学习内容"],
+  "Các bài và hoạt động bạn đã làm": ["Lessons and activities you have done", "你学过的课程和活动"],
+  "Điều hướng chính": ["Main navigation", "主导航"], "Đổi ngôn ngữ ở trang chủ": ["Change language on the home page", "在首页切换语言"],
+  "Thoát bài, về danh sách bài": ["Exit lesson, back to the list", "退出课程，返回列表"], "Về danh sách bài": ["Back to the list", "返回列表"],
+  "Số ngày học liên tiếp": ["Days studied in a row", "连续学习天数"],
+  "Cài SFY lên điện thoại": ["Install SFY on your phone", "把 SFY 安装到手机"], "Cài": ["Install", "安装"],
+  "Mở nhanh từ màn hình chính, toàn màn hình như ứng dụng.": ["Open it from your home screen, full screen like an app.", "从主屏幕快速打开，像应用一样全屏使用。"],
+  "Ẩn gợi ý cài ứng dụng": ["Hide install tip", "隐藏安装提示"], "Ứng dụng": ["App", "应用"],
+  "📲 Cài SFY lên màn hình chính": ["📲 Add SFY to your home screen", "📲 把 SFY 添加到主屏幕"], "dùng như ứng dụng, toàn màn hình": ["use it like an app, full screen", "像应用一样全屏使用"],
+  "✓ Bạn đang dùng SFY dạng ứng dụng.": ["✓ You are using SFY as an app.", "✓ 你正在以应用方式使用 SFY。"],
+  "Cài SFY lên iPhone / iPad": ["Install SFY on iPhone / iPad", "在 iPhone / iPad 上安装 SFY"], "Cài SFY lên điện thoại": ["Install SFY on your phone", "把 SFY 安装到手机"],
+  "Đã hiểu": ["Got it", "知道了"], "Cách cài SFY": ["How to install SFY", "如何安装 SFY"],
+  "✓ Đã cài SFY. Mở từ màn hình chính nhé!": ["✓ SFY installed. Open it from your home screen!", "✓ 已安装 SFY，从主屏幕打开吧！"],
+  /* trang chủ: chuỗi ngày, mục tiêu, bài chưa hoàn thành */
+  "Chuỗi ngày & mục tiêu": ["Streak & goal", "连续天数与目标"], "mục tiêu": ["goal", "目标"], "Mục tiêu mỗi ngày:": ["Daily goal:", "每日目标："],
+  "Đặt mục tiêu mỗi ngày": ["Set a daily goal", "设置每日目标"], "🎉 Đã đạt mục tiêu hôm nay!": ["🎉 Today's goal reached!", "🎉 今日目标已完成！"],
+  "Xác nhận 1 bước bài học, ôn 10 XP từ vựng hoặc đọc 1 bài báo = 1 hoạt động.": ["Confirming 1 lesson step, earning 10 vocabulary XP or reading 1 article = 1 activity.", "确认 1 个课程步骤、获得 10 词汇 XP 或阅读 1 篇文章 = 1 项活动。"],
+  "Bài chưa hoàn thành": ["Unfinished lessons", "未完成的课程"], "Chưa có bài nào học dở.": ["No unfinished lessons yet.", "还没有未完成的课程。"],
+  "Bài gợi ý để bắt đầu": ["Suggested lesson to start", "推荐的入门课程"], "Phát âm": ["Pronunciation", "发音"], "Giao tiếp": ["Conversation", "会话"], "Công việc": ["Work", "职场"],
+  /* hồ sơ: nút chỉnh sửa */
+  "✏️ Chỉnh sửa hồ sơ": ["✏️ Edit profile", "✏️ 编辑个人资料"], "Chỉnh sửa avatar": ["Edit avatar", "编辑头像"], "Chỉnh sửa ảnh nền": ["Edit background", "编辑头像背景"],
+  "Chỉnh sửa khung": ["Edit frame", "编辑头像框"], "Chỉnh sửa ảnh bìa": ["Edit cover", "编辑封面"], "Màu tên": ["Name colour", "名字颜色"],
+  "Ảnh mặc định, biểu tượng hoặc ảnh của bạn": ["Default picture, icon or your own photo", "默认头像、图标或你的照片"],
+  "Màu và ảnh nền sau avatar": ["Colours and pictures behind your avatar", "头像后面的颜色和图片"], "12 khung, mở thêm khi học": ["12 frames, more unlock as you learn", "12 个头像框，学习越多解锁越多"],
+  "Ảnh ngang trên đầu khung Hồ sơ": ["Wide picture at the top of your profile", "个人资料顶部的横幅图片"], "Màu trơn hoặc chuyển sắc": ["Solid or gradient colours", "纯色或渐变色"],
+  "✏️ Chỉnh sửa avatar": ["✏️ Edit avatar", "✏️ 编辑头像"], "🖼️ Chỉnh sửa ảnh nền": ["🖼️ Edit background", "🖼️ 编辑头像背景"], "💠 Chỉnh sửa khung": ["💠 Edit frame", "💠 编辑头像框"],
+  "🏞️ Chỉnh sửa ảnh bìa": ["🏞️ Edit cover", "🏞️ 编辑封面"], "🎨 Màu tên": ["🎨 Name colour", "🎨 名字颜色"], "🏞️ Đổi ảnh bìa": ["🏞️ Change cover", "🏞️ 更换封面"],
+  "Đổi ảnh đại diện": ["Change avatar", "更换头像"], "Đổi ảnh đại diện và khung": ["Change avatar and frame", "更换头像和头像框"], "Xong": ["Done", "完成"],
+  /* avatar */
+  "⭐ Mặc định": ["⭐ Default", "⭐ 默认"], "😊 Biểu tượng": ["😊 Icon", "😊 图标"], "🖼️ Ảnh của bạn": ["🖼️ Your photo", "🖼️ 你的照片"],
+  "📷 Chọn ảnh từ máy": ["📷 Choose a photo", "📷 从设备选择照片"], "✓ Đang dùng ảnh này": ["✓ Using this photo", "✓ 正在使用这张照片"], "Dùng lại ảnh đã tải": ["Use the uploaded photo again", "重新使用已上传的照片"],
+  "Xoá ảnh": ["Delete photo", "删除照片"], "Dùng ảnh mặc định": ["Use the default picture", "使用默认头像"], "✓ Đang dùng ảnh mặc định": ["✓ Using the default picture", "✓ 正在使用默认头像"],
+  "Ảnh được cắt vuông ở giữa, thu nhỏ còn 256×256 và chỉ lưu trên máy này.": ["The photo is cropped to a square, resized to 256×256 and saved on this device only.", "照片会裁成正方形，缩小到 256×256，只保存在本设备。"],
+  "Ảnh mặc định là chữ cái đầu của tên hiển thị (đổi tên ở phía trên). Đổi nền ở nút \"Chỉnh sửa ảnh nền\".": ["The default picture is the first letter of your display name (change it above). Change the background with \"Edit background\".", "默认头像是你显示名称的首字母（可在上方修改名字）。在“编辑头像背景”中更换背景。"],
+  "Lưu ý:": ["Note:", "注意："], "ảnh nền chỉ dùng được với avatar có sẵn của web (⭐ Mặc định hoặc 😊 Biểu tượng). Ảnh bạn tự tải lên sẽ che kín nền.": ["backgrounds only work with SFY's built-in avatars (⭐ Default or 😊 Icon). A photo you upload covers the background.", "背景只适用于网站自带的头像（⭐ 默认或 😊 图标）。你上传的照片会完全盖住背景。"],
+  " Bạn đang dùng ảnh của mình, nên khi chọn nền, avatar sẽ tự chuyển về ảnh Mặc định.": [" You are using your own photo, so choosing a background switches your avatar back to Default.", " 你正在使用自己的照片，选择背景后头像会自动切换为默认头像。"],
+  "Màu trơn": ["Solid colours", "纯色"], "Ảnh nền": ["Pictures", "背景图"], "Màu chuyển sắc": ["Gradient colours", "渐变色"], "có ánh sáng chạy qua chữ": ["with light running across the text", "文字上有流光效果"],
+  "✓ Đã đổi ảnh đại diện": ["✓ Avatar changed", "✓ 头像已更换"], "Hãy chọn một file ảnh.": ["Please choose an image file.", "请选择图片文件。"],
+  "Không đọc được ảnh này, hãy thử ảnh khác (JPG, PNG).": ["Can't read this image, try another one (JPG, PNG).", "无法读取这张图片，请换一张（JPG、PNG）。"],
+  "Không lưu được ảnh (bộ nhớ trình duyệt đầy).": ["Couldn't save the photo (browser storage is full).", "无法保存图片（浏览器存储已满）。"],
+  /* khung */
+  "Không khung": ["No frame", "无边框"], "Lá non": ["Young leaves", "嫩叶"], "Bình minh": ["Sunrise", "朝阳"], "Nét vẽ": ["Sketch", "手绘"], "Hoa anh đào": ["Cherry blossom", "樱花"],
+  "Đồng": ["Bronze", "青铜"], "Bạc": ["Silver", "白银"], "Ngọc bích": ["Jade", "翡翠"], "Vàng": ["Gold", "黄金"], "Ngọn lửa": ["Flame", "火焰"], "Cầu vồng": ["Rainbow", "彩虹"], "Vương miện": ["Crown", "王冠"],
+  "Đã mở": ["Unlocked", "已解锁"], "✓ Đang dùng": ["✓ In use", "✓ 使用中"],
+  /* ảnh nền */
+  "Hoàng hôn": ["Sunset", "日落"], "Biển xanh": ["Blue sea", "蓝色大海"], "Rừng thông": ["Pine forest", "松林"], "Đêm sao": ["Starry night", "星夜"], "Mùa xuân": ["Spring", "春天"],
+  "Trời mây": ["Cloudy sky", "云天"], "Núi tuyết": ["Snowy mountains", "雪山"], "Lá xanh": ["Green leaves", "绿叶"], "Chấm bi": ["Polka dots", "波点"], "Kẹo ngọt": ["Candy", "糖果"],
+  "Cực quang": ["Aurora", "极光"], "Đào cam": ["Peach", "蜜桃"],
+  /* ảnh bìa */
+  "Chưa có ảnh bìa": ["No cover yet", "还没有封面"], "Bỏ ảnh bìa": ["Remove cover", "移除封面"], "✓ Không dùng ảnh bìa": ["✓ No cover", "✓ 不使用封面"],
+  "✓ Đang dùng ảnh của bạn": ["✓ Using your photo", "✓ 正在使用你的照片"], "Ảnh bìa có sẵn": ["Ready-made covers", "现成封面"], "✓ Đã đổi ảnh bìa": ["✓ Cover changed", "✓ 封面已更换"],
+  "Ảnh của bạn được cắt theo khung ngang 3:1 ở giữa ảnh, thu nhỏ còn 1200×400 và chỉ lưu trên máy này.": ["Your photo is cropped to a 3:1 wide frame, resized to 1200×400 and saved on this device only.", "你的照片会按 3:1 横幅裁剪，缩小到 1200×400，只保存在本设备。"],
+  "Không lưu được ảnh (bộ nhớ trình duyệt đầy). Hãy thử ảnh khác.": ["Couldn't save the photo (browser storage is full). Try another one.", "无法保存图片（浏览器存储已满），请换一张。"],
+  /* màu tên */
+  "Mặc định": ["Default", "默认"], "Xanh lá": ["Green", "绿色"], "Xanh dương": ["Blue", "蓝色"], "Đỏ": ["Red", "红色"], "Cam": ["Orange", "橙色"], "Tím": ["Purple", "紫色"],
+  "Ngọc": ["Teal", "青色"], "Hồng": ["Pink", "粉色"], "Nâu": ["Brown", "棕色"], "Đại dương": ["Ocean", "海洋"], "Vàng kim": ["Gold", "金色"], "Rừng xanh": ["Forest", "森林"],
+  /* chỉnh khung hình */
+  "Chỉnh khung ảnh đại diện": ["Crop your avatar", "裁剪头像"], "Chỉnh khung ảnh bìa": ["Crop your cover", "裁剪封面"],
+  "Kéo ảnh để chọn phần muốn giữ · kéo 2 ngón hoặc thanh trượt để phóng to": ["Drag to choose the part to keep · pinch or use the slider to zoom", "拖动选择要保留的部分 · 双指或滑块缩放"],
+  "Huỷ": ["Cancel", "取消"], "✓ Dùng ảnh này": ["✓ Use this photo", "✓ 使用这张照片"], "Thu nhỏ": ["Zoom out", "缩小"], "Phóng to": ["Zoom in", "放大"], "Xoay 90 độ": ["Rotate 90°", "旋转 90°"],
+  "Xoay": ["Rotate", "旋转"], "Đặt lại": ["Reset", "重置"],
+  /* từ ví dụ từng từ */
+  "Nghe lần lượt từng từ ví dụ: bấm ▶ để nghe, nghe xong bấm \"Tiếp theo\" để sang từ khác. Bật “Đọc chậm” để nghe rõ hơn. Nghe ít nhất một từ ví dụ là xong bước này.": ["Listen to the example words one by one: press ▶ to listen, then \"Next\" to move on. Turn on “Slow” to hear more clearly. Listening to at least one example finishes this step.", "逐个听例词：按 ▶ 收听，听完按“下一个”。开启“慢速”听得更清楚。听至少一个例词即完成这一步。"],
+  "Bấm ▶ để nghe từ này": ["Press ▶ to hear this word", "按 ▶ 听这个词"], "🔊 Đang đọc…": ["🔊 Playing…", "🔊 正在朗读…"],
+  "Tiếp theo →": ["Next →", "下一个 →"],
+  "Nghe hết hội thoại, nói thử từng câu then chốt và đóng vai xong để xác nhận hoàn thành bài.": ["Listen to the whole dialogue, try every key phrase and finish the role-play to confirm the lesson.", "听完整段对话、试说每个关键句并完成角色扮演，即可确认完成本课。"],
+  "Nghe đủ các âm, làm phần Phân biệt và nói thử từng từ để xác nhận hoàn thành bài.": ["Listen to every sound, do the tell-apart quiz and try each word to confirm the lesson.", "听完所有音、完成辨音练习并试说每个词，即可确认完成本课。"],
+  "Nghe từng từ, nghe xong bấm \"Tiếp theo\" để sang từ khác.": ["Listen word by word, then press \"Next\" to move on.", "逐个听词，听完按“下一个”。"], "← Trước": ["← Back", "← 上一个"], "↺ Nghe lại từ đầu": ["↺ Start over", "↺ 从头再听"]
+});
+I18N_RX.unshift(
+  [/^Bài chưa hoàn thành · (\d+)$/, "Unfinished lessons · $1", "未完成的课程 · $1"],
+  [/^(Phát âm|Giao tiếp|Công việc) · (\d+)%$/, (m, a, b) => [I18N.t(a) + " · " + b + "%", I18N.t(a) + " · " + b + "%"]],
+  [/^và (\d+) bài khác đang học dở$/, "and $1 more unfinished", "还有 $1 课未完成"],
+  [/^Đã làm: (.+)$/, (m, a) => { const p = a.split(" · ").map(x => x.replace(/^(\d+) bước bài học$/, "$1 lesson step(s)|$1 个课程步骤").replace(/^(\d+) XP từ vựng$/, "$1 vocabulary XP|$1 词汇 XP").replace(/^(\d+) bài báo$/, "$1 article(s)|$1 篇文章"));
+    return ["Done: " + p.map(x => x.split("|")[0]).join(" · "), "已完成：" + p.map(x => x.split("|")[1] || x).join(" · ")]; }],
+  [/^(\d+) ngày học liên tiếp$/, "$1-day streak", "连续学习 $1 天"],
+  [/^Đã mở (\d+)\/(\d+) khung\. Khung có 🔒 sẽ mở khi bạn học đủ điều kiện ghi bên dưới\.$/, "$1/$2 frames unlocked. Frames with 🔒 unlock when you meet the condition below.", "已解锁 $1/$2 个头像框。带 🔒 的头像框满足下方条件后解锁。"],
+  [/^🔒 Đạt cấp (\d+) \((\d+)\/(\d+)\)$/, "🔒 Reach level $1 ($2/$3)", "🔒 达到 $1 级（$2/$3）"],
+  [/^🔒 Đạt (\d+) XP \((\d+)\/(\d+)\)$/, "🔒 Earn $1 XP ($2/$3)", "🔒 获得 $1 XP（$2/$3）"],
+  [/^🔒 Học (\d+) ngày liên tiếp \((\d+)\/(\d+)\)$/, "🔒 Study $1 days in a row ($2/$3)", "🔒 连续学习 $1 天（$2/$3）"],
+  [/^🔒 Đạt (\d+) thành tựu \((\d+)\/(\d+)\)$/, "🔒 Earn $1 achievement(s) ($2/$3)", "🔒 获得 $1 个成就（$2/$3）"],
+  [/^🔒 Hoàn thành (\d+) bài học \((\d+)\/(\d+)\)$/, "🔒 Finish $1 lessons ($2/$3)", "🔒 完成 $1 课（$2/$3）"],
+  [/^Đạt cấp (\d+) để mở khóa$/, "Reach level $1 to unlock", "达到 $1 级解锁"], [/^Đạt (\d+) XP để mở khóa$/, "Earn $1 XP to unlock", "获得 $1 XP 解锁"],
+  [/^Học (\d+) ngày liên tiếp để mở khóa$/, "Study $1 days in a row to unlock", "连续学习 $1 天解锁"], [/^Đạt (\d+) thành tựu để mở khóa$/, "Earn $1 achievement(s) to unlock", "获得 $1 个成就解锁"],
+  [/^Hoàn thành (\d+) bài học để mở khóa$/, "Finish $1 lessons to unlock", "完成 $1 课解锁"],
+  [/^🔒 (.+) để mở khung "(.+)" \(hiện (\d+)\/(\d+)\)$/, (m, a, f, x, y) => ["🔒 " + I18N.t(a) + " to unlock \"" + I18N.t(f) + "\" (now " + x + "/" + y + ")", "🔒 " + I18N.t(a) + "，解锁“" + I18N.t(f) + "”（当前 " + x + "/" + y + "）"]],
+  [/^Đạt cấp (\d+)$/, "Reach level $1", "达到 $1 级"], [/^Đạt (\d+) XP$/, "Earn $1 XP", "获得 $1 XP"], [/^Học (\d+) ngày liên tiếp$/, "Study $1 days in a row", "连续学习 $1 天"],
+  [/^Đạt (\d+) thành tựu$/, "Earn $1 achievement(s)", "获得 $1 个成就"], [/^Hoàn thành (\d+) bài học$/, "Finish $1 lessons", "完成 $1 课"],
+  [/^Từ (\d+)$/, "Word $1", "第 $1 个词"], [/^Đồng hồ Pomodoro: (.+)$/, (m, a) => ["Pomodoro timer: " + (a === "đang dừng" ? "paused" : I18N.t(a)), "番茄钟：" + (a === "đang dừng" ? "已暂停" : I18N.t(a))]], [/^(\d+) từ nên học sau bài này\. Nghe từng từ, nghe xong bấm "Tiếp theo" để sang từ khác\.$/, "$1 words to learn after this lesson. Listen word by word, then press \"Next\" to move on.", "本课后应学的 $1 个词。逐个听词，听完按“下一个”。"], [/^Màu (#[0-9a-f]{6})$/i, "Colour $1", "颜色 $1"],
+  [/^Bước (\d+)\/(\d+): (.+)$/, (m, a, b, c) => ["Step " + a + "/" + b + ": " + I18N.t(c), "第 " + a + "/" + b + " 步：" + I18N.t(c)]]
+);

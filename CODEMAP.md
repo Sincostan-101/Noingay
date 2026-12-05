@@ -6,7 +6,7 @@
 Tổng: 358 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) + data/lessons.js, data/pron.js, data/vocab-work.js, data/ipa.js, i18n/strings.js, data/news.js, data/vocab-topics.js, features/cropper.js, features/avatar-bgs.js, features/avatar-frames.js, features/avatar.js, features/cover.js, features/name-color.js, features/prof-edit.js, features/pron-ex.js, features/today.js, mobile/mobile.js (dữ liệu, nạp trước).
 
 ## Nút trung tâm (sửa cẩn thận, nhiều chỗ phụ thuộc)
-`store` (85), `esc` (63), `ui` (57), `render` (26), `saveStore` (25), `vtState` (16), `ICON_PLAY` (16), `PRON` (14), `ymd` (14), `VT_TOPICS` (13), `LESSONS` (12), `SECTIONS` (12)
+`store` (85), `esc` (63), `ui` (57), `render` (26), `saveStore` (25), `vtState` (16), `ICON_PLAY` (16), `PRON` (14), `ymd` (14), `VT_TOPICS` (13), `TTS` (12), `LESSONS` (12)
 
 ## Dữ liệu bài học  `[data]`
 - Ở: data/lessons.js, data/pron.js, data/vocab-work.js, index.html · Nếu tách: `đã tách: data/lessons.js, data/pron.js, data/vocab-work.js`
@@ -55,12 +55,12 @@ Tổng: 358 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Tra từ & sổ từ vựng  `[nb]`
 - Ở: index.html · Nếu tách: `features/notebook.js, features/dict.js`
-- Gọi sang: Lưu trữ & tiện ích chung (17), Tiến độ bài học (8), Dữ liệu bài học (4), Từ vựng theo chủ đề (3), Giọng đọc & phiên âm IPA/pinyin (3), Khung trang & điều hướng (3), Lịch sử học (2), Đa ngôn ngữ giao diện (1), Lịch & kế hoạch (1), Phát âm & khẩu hình (1)
+- Gọi sang: Lưu trữ & tiện ích chung (17), Tiến độ bài học (8), Dữ liệu bài học (4), Giọng đọc & phiên âm IPA/pinyin (3), Từ vựng theo chủ đề (3), Khung trang & điều hướng (3), Lịch sử học (2), Đa ngôn ngữ giao diện (1), Lịch & kế hoạch (1), Phát âm & khẩu hình (1)
 - Khai báo: `Dict` :2238, `NB` :2309, `saveMenu` :2323, `nbSaveTo` :2332, `dictCard` :2337, `WordPop` :2357, `NBT` :2453, `nbState` :2461, `nbWords` :2462, `nbPron` :2466, `renderNotebook` :2467, `nbStart` :2529, `renderNbStudy` :2549, `nbLookup` :2581, `nbAct` :2592
 
 ## Đọc báo song ngữ  `[news]`
 - Ở: data/news.js, index.html · Nếu tách: `features/news.js (bài báo đã tách: data/news.js)`
-- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Lịch & kế hoạch (2), Tra từ & sổ từ vựng (2), Phát âm & khẩu hình (1), Giọng đọc & phiên âm IPA/pinyin (1), Khung trang & điều hướng (1), Lịch sử học (1)
+- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Tra từ & sổ từ vựng (2), Lịch & kế hoạch (2), Phát âm & khẩu hình (1), Lịch sử học (1), Giọng đọc & phiên âm IPA/pinyin (1), Khung trang & điều hướng (1)
 - Khai báo: `NEWS` data/news.js:4, `newsState` :2678, `newsUi` :2679, `newsAll` :2680, `newsTokens` :2681, `renderNews` :2689, `renderNewsArticle` :2714, `renderNewsPaste` :2736, `newsAct` :2748
 
 ## Lịch sử học  `[hist]`
@@ -75,18 +75,18 @@ Tổng: 358 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Khung trang & điều hướng  `[shell]`
 - Ở: index.html · Nếu tách: `app/render.js, app/router.js, app/header.js`
-- Gọi sang: Tiến độ bài học (20), Lưu trữ & tiện ích chung (8), Trang chủ (7), Lịch & kế hoạch (5), Dữ liệu bài học (4), Từ vựng theo chủ đề (3), Đọc báo song ngữ (3), Lịch sử học (3), Nhạc lofi & âm thanh (3), Thành tựu & hồ sơ (3), Giao diện điện thoại & cài ứng dụng (2), Phát âm & khẩu hình (2), Đa ngôn ngữ giao diện (2), Giọng đọc & phiên âm IPA/pinyin (1), Bài hội thoại (1), Pomodoro & chuông (1), Tìm kiếm (1)
+- Gọi sang: Tiến độ bài học (20), Lưu trữ & tiện ích chung (8), Trang chủ (7), Lịch & kế hoạch (5), Dữ liệu bài học (4), Lịch sử học (3), Đọc báo song ngữ (3), Từ vựng theo chủ đề (3), Thành tựu & hồ sơ (3), Nhạc lofi & âm thanh (3), Giao diện điện thoại & cài ứng dụng (2), Phát âm & khẩu hình (2), Đa ngôn ngữ giao diện (2), Giọng đọc & phiên âm IPA/pinyin (1), Bài hội thoại (1), Pomodoro & chuông (1), Tìm kiếm (1)
 - Khai báo: `LOGO_INTRO` :2945, `menuClear` :2948, `placeBack` :2959, `gateFix` :2983, `histTrack` :2989, `render` :3002, `SECTIONS` :3041, `secName` :3055, `header` :3056, `LANGS` :3073, `ICON_SEARCH` :3080, `searchChip` :3081, `homePlanChip` :3088, `REPEAT_NAMES` :3099, `ICON_GEAR` :3101, `SETG_ITEMS` :3102, `setgHtml` :3109, `fitMenu` :3226, `sidebar` :3228, `Route` :5198
 
 ## Trang chủ  `[home]`
 - Ở: features/today.js, index.html · Nếu tách: `pages/home.js`
-- Gọi sang: Tiến độ bài học (19), Khung trang & điều hướng (7), Dữ liệu bài học (5), Lưu trữ & tiện ích chung (5), Lịch & kế hoạch (4), Phát âm & khẩu hình (2), Lịch sử học (1), Từ vựng theo chủ đề (1), Gợi ý lộ trình (1), Hiệu ứng lá rơi (1)
+- Gọi sang: Tiến độ bài học (19), Khung trang & điều hướng (7), Lưu trữ & tiện ích chung (5), Dữ liệu bài học (5), Lịch & kế hoạch (4), Phát âm & khẩu hình (2), Từ vựng theo chủ đề (1), Lịch sử học (1), Hiệu ứng lá rơi (1), Gợi ý lộ trình (1)
 - Khai báo: `Today` features/today.js:9, `renderComing` :3236, `renderHome` :3242, `WORK_SOON` :3267, `renderWorkHome` :3268, `HOME_QUOTES` :4679, `greeting` :4688, `renderLanding` :4689, `SECTION_DESC` :4719, `_I` :4720, `SECTION_ICONS` :4721
 
 ## Phát âm & khẩu hình  `[pron]`
 - Ở: features/pron-ex.js, index.html · Nếu tách: `pages/pron.js, pages/mouth-anim.js`
-- Gọi sang: Tiến độ bài học (23), Lưu trữ & tiện ích chung (15), Giọng đọc & phiên âm IPA/pinyin (12), Dữ liệu bài học (6), Khung trang & điều hướng (5), Bài hội thoại (2), Chấm điểm & phân tích phát âm (2), Ghi âm micro (1)
-- Khai báo: `PronEx` features/pron-ex.js:6, `voiceWarn` :3291, `renderPronHome` :3297, `renderPron` :3324, `exBtn` :3350, `renderPronListen` :3357, `MV_REST` :3372, `MV_SHAPES` :3373, `mvSeq` :3438, `mvTimeline` :3467, `mvEase` :3473, `mvAt` :3474, `lnTongue` :3487, `lnFocus` :3489, `mvSideLine` :3499, `lnMark` :3542, `mvSideLens` :3548, `mvLipsReal` :3556, `mvLipsInk` :3600, `MV_TONES` :3631, `mvTone` :3632, `MV` :3639, `mvKeyFrame` :3640, `mvLesson` :3641, `mvRenderCard` :3642, `mvDraw` :3661, `mvPlay` :3673, `renderPronTips` :3694, `shuffle` :3704, `pqStart` :3705, `renderPronQuiz` :3710, `renderPronSpeak` :3750, `micStatus` :3770
+- Gọi sang: Tiến độ bài học (23), Lưu trữ & tiện ích chung (15), Giọng đọc & phiên âm IPA/pinyin (13), Dữ liệu bài học (6), Khung trang & điều hướng (5), Bài hội thoại (2), Chấm điểm & phân tích phát âm (2), Ghi âm micro (1)
+- Khai báo: `PronEx` features/pron-ex.js:8, `voiceWarn` :3291, `renderPronHome` :3297, `renderPron` :3324, `exBtn` :3350, `renderPronListen` :3357, `MV_REST` :3372, `MV_SHAPES` :3373, `mvSeq` :3438, `mvTimeline` :3467, `mvEase` :3473, `mvAt` :3474, `lnTongue` :3487, `lnFocus` :3489, `mvSideLine` :3499, `lnMark` :3542, `mvSideLens` :3548, `mvLipsReal` :3556, `mvLipsInk` :3600, `MV_TONES` :3631, `mvTone` :3632, `MV` :3639, `mvKeyFrame` :3640, `mvLesson` :3641, `mvRenderCard` :3642, `mvDraw` :3661, `mvPlay` :3673, `renderPronTips` :3694, `shuffle` :3704, `pqStart` :3705, `renderPronQuiz` :3710, `renderPronSpeak` :3750, `micStatus` :3770
 
 ## Bài hội thoại  `[les]`
 - Ở: index.html · Nếu tách: `pages/lesson.js`
@@ -120,5 +120,5 @@ Tổng: 358 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Giao diện điện thoại & cài ứng dụng  `[mobile]`
 - Ở: mobile/mobile.js · Nếu tách: `đã tách: mobile/mobile.js, mobile/mobile.css, sw.js, manifest.webmanifest`
-- Gọi sang: Tiến độ bài học (8), Khung trang & điều hướng (4), Trang chủ (3), Lưu trữ & tiện ích chung (2), Dữ liệu bài học (2)
+- Gọi sang: Tiến độ bài học (8), Khung trang & điều hướng (4), Trang chủ (3), Dữ liệu bài học (2), Lưu trữ & tiện ích chung (2)
 - Khai báo: `Mobile` mobile/mobile.js:9
