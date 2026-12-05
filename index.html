@@ -962,6 +962,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <link rel="stylesheet" href="features/avatar.css?v=ebb82cd3">
 <link rel="stylesheet" href="features/cover.css?v=4a9986f0">
 <link rel="stylesheet" href="features/cropper.css?v=783364c6">
+<link rel="stylesheet" href="features/privacy.css?v=9ff03938">
 <link rel="stylesheet" href="mobile/mobile.css?v=e6d6006d">
 </head>
 <body>
@@ -981,8 +982,9 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="features/cover.js?v=918d5119"></script>
 <script src="features/name-color.js?v=1d73f5fd"></script>
 <script src="features/prof-edit.js?v=57f32993"></script>
+<script src="features/privacy.js?v=24f5926b"></script>
 <script src="features/today.js?v=bc5db332"></script>
-<script src="mobile/mobile.js?v=a0d889ae"></script>
+<script src="mobile/mobile.js?v=bfb805b1"></script>
 <script>
 /* ===================== NỘI DUNG BÀI HỌC ===================== */
 /* LESSONS, UNITS, LESSON_ORDER: xem data/lessons.js */
@@ -3010,6 +3012,7 @@ function render(){
   else if(ui.section === "vocab") content = renderVT();
   else if(ui.section === "news") content = renderNews();
   else if(ui.section === "history") content = renderHistory();
+  else if(ui.section === "privacy") content = Privacy.page();
   else if(ui.section === "profile") content = renderProfile();
   else if(ui.section !== "speak") content = renderComing();
   else if(ui.view === "home") content = renderHome();
@@ -3046,6 +3049,7 @@ const SECTIONS = [
   {id:"vocab", name:"Từ vựng", ready:true},
   {id:"news", name:"Đọc báo", ready:true},
   {id:"history", name:"Lịch sử học", ready:true},
+  {id:"privacy", name:"Quyền riêng tư", ready:true},
   {id:"grammar", name:"Ngữ pháp", ready:false}
 ];
 function secName(s){ return s.name.replace("{L}", store.prefs.lang === "zh" ? "Tiếng Trung" : "Tiếng Anh"); }
@@ -3111,7 +3115,7 @@ function setgHtml(){
     const langRow = `<div class="pomo-sub">Ngôn ngữ giao diện</div><div class="setg-langs" role="group" aria-label="Ngôn ngữ giao diện">${UI_LANGS.map(g => `<button data-act="uilang" data-v="${g.id}" aria-pressed="${ul === g.id}"><i>${g.mark}</i>${g.name}</button>`).join("")}</div>
       ${ul !== "vi" ? `<div class="pomo-msg" style="text-align:left">Nội dung bài học (hội thoại, nghĩa của từ, giải thích) hiện vẫn bằng tiếng Việt.</div>` : ""}`;
     const histRow = `<div class="pomo-sub">Lịch sử học</div><button class="setg-row setg-link" data-act="histpage"><span>🕘 Xem lịch sử học <small>${Hist.list().length} hoạt động</small></span><span aria-hidden="true">›</span></button>`;
-    panel = `<div class="music-panel setg-panel" role="dialog" aria-label="Cài đặt"><div class="setg-h">${ICON_GEAR}<b>Cài đặt</b></div>${langRow}${groups}${histRow}${Mobile.installRow()}
+    panel = `<div class="music-panel setg-panel" role="dialog" aria-label="Cài đặt"><div class="setg-h">${ICON_GEAR}<b>Cài đặt</b></div>${langRow}${groups}${histRow}${Privacy.settingsRow()}${Mobile.installRow()}
       <div class="pomo-msg" style="text-align:left">Cài đặt được lưu trên máy này. Đổi ngôn ngữ đang học ở trang chủ.</div></div>`;
   }
   return `<div class="music setg"><button class="pomo-btn" data-act="setgopen" aria-expanded="${!!ui.setgOpen}" aria-label="Cài đặt" title="Cài đặt">${ICON_GEAR}<span class="setg-t">Cài đặt</span></button>${panel}</div>`;
@@ -4712,7 +4716,7 @@ function renderLanding(){
     ${routeHtml()}
   </section>`;
 }
-const SECTION_DESC = {news:"Bài báo ngắn theo cấp độ, bấm từ để tra và dịch", profile:"Thành tựu, cúp, huy hiệu và bảng xếp hạng của bạn", pron:"Từng âm IPA và bính âm, có bản thu và chấm phát âm", speak:"Hội thoại đời sống, đóng vai và luyện nói", work:"24 ngành nghề, từ vựng chuyên ngành", plan:"Xem lịch, lên kế hoạch và danh sách việc cần làm", story:"Đọc và nghe truyện ngắn", listen:"Luyện nghe theo chủ đề", vocab:"Ôn từ vựng theo cấp độ", grammar:"Ngữ pháp trọng tâm"};
+const SECTION_DESC = {privacy:"Dữ liệu của bạn ở đâu, micro gửi gì đi, cách xoá dữ liệu", news:"Bài báo ngắn theo cấp độ, bấm từ để tra và dịch", profile:"Thành tựu, cúp, huy hiệu và bảng xếp hạng của bạn", pron:"Từng âm IPA và bính âm, có bản thu và chấm phát âm", speak:"Hội thoại đời sống, đóng vai và luyện nói", work:"24 ngành nghề, từ vựng chuyên ngành", plan:"Xem lịch, lên kế hoạch và danh sách việc cần làm", story:"Đọc và nghe truyện ngắn", listen:"Luyện nghe theo chủ đề", vocab:"Ôn từ vựng theo cấp độ", grammar:"Ngữ pháp trọng tâm"};
 const _I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const SECTION_ICONS = {
   pron: _I('<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/>'),
@@ -4726,7 +4730,8 @@ const SECTION_ICONS = {
   vocab: _I('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/>'),
   profile: _I('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
   achieve: _I('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6"/>'),
-  grammar: _I('<path d="M4 20 10 4h1l6 16"/><path d="M6.5 14h8"/>')
+  grammar: _I('<path d="M4 20 10 4h1l6 16"/><path d="M6.5 14h8"/>'),
+  privacy: _I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')
 };
 
 /* ===================== LỊCH & VIỆC CẦN LÀM ===================== */
