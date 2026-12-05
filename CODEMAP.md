@@ -11,7 +11,7 @@ Tổng: 364 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 ## Dữ liệu bài học  `[data]`
 - Ở: data/lessons.js, data/pron.js, data/vocab-work.js, i18n/lessons-l10n.js, i18n/pron-l10n.js, index.html · Nếu tách: `đã tách: data/lessons.js, data/pron.js, data/vocab-work.js`
 - Gọi sang: Lưu trữ & tiện ích chung (2)
-- Khai báo: `LESSONS` data/lessons.js:4, `UNITS` data/lessons.js:1650, `LESSON_ORDER` data/lessons.js:1663, `snd` data/pron.js:4, `PRON_RAW` data/pron.js:5, `pItem` data/pron.js:252, `PRON_GROUPS` data/pron.js:259, `PRON` data/pron.js:259, `PSTEP_NAMES` data/pron.js:281, `VOCAB_RAW` data/vocab-work.js:4, `VOCAB_LV` data/vocab-work.js:48, `WORK_INDS` data/vocab-work.js:92, `WORK_EN` data/vocab-work.js:96, `WORK_ZH` data/vocab-work.js:170, `WORK_VOCAB` data/vocab-work.js:244, `LES_L10N` i18n/lessons-l10n.js:4, `LesL10n` i18n/lessons-l10n.js:164, `PRON_L10N` i18n/pron-l10n.js:5, `PRON_GL` i18n/pron-l10n.js:1057, `PronL10n` i18n/pron-l10n.js:1058, `VOCAB` :1003, `vocabOf` :1004, `lvTag` :1011, `LANG_INFO` :1018, `STEP_NAMES` :1022
+- Khai báo: `LESSONS` data/lessons.js:4, `UNITS` data/lessons.js:1650, `LESSON_ORDER` data/lessons.js:1663, `snd` data/pron.js:4, `PRON_RAW` data/pron.js:5, `pItem` data/pron.js:252, `PRON_GROUPS` data/pron.js:259, `PRON` data/pron.js:259, `PSTEP_NAMES` data/pron.js:281, `VOCAB_RAW` data/vocab-work.js:4, `VOCAB_LV` data/vocab-work.js:48, `WORK_INDS` data/vocab-work.js:92, `WORK_EN` data/vocab-work.js:96, `WORK_ZH` data/vocab-work.js:170, `WORK_VOCAB` data/vocab-work.js:244, `LES_L10N` i18n/lessons-l10n.js:4, `LesL10n` i18n/lessons-l10n.js:452, `PRON_L10N` i18n/pron-l10n.js:5, `PRON_GL` i18n/pron-l10n.js:1057, `PronL10n` i18n/pron-l10n.js:1058, `VOCAB` :1003, `vocabOf` :1004, `lvTag` :1011, `LANG_INFO` :1018, `STEP_NAMES` :1022
 
 ## Lưu trữ & tiện ích chung  `[core]`
 - Ở: index.html · Nếu tách: `core/store.js, core/utils.js`
@@ -55,12 +55,12 @@ Tổng: 364 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Tra từ & sổ từ vựng  `[nb]`
 - Ở: index.html · Nếu tách: `features/notebook.js, features/dict.js`
-- Gọi sang: Lưu trữ & tiện ích chung (17), Tiến độ bài học (8), Dữ liệu bài học (4), Giọng đọc & phiên âm IPA/pinyin (3), Từ vựng theo chủ đề (3), Khung trang & điều hướng (3), Lịch sử học (2), Đa ngôn ngữ giao diện (1), Lịch & kế hoạch (1), Phát âm & khẩu hình (1)
+- Gọi sang: Lưu trữ & tiện ích chung (17), Tiến độ bài học (8), Dữ liệu bài học (4), Từ vựng theo chủ đề (3), Giọng đọc & phiên âm IPA/pinyin (3), Khung trang & điều hướng (3), Lịch sử học (2), Đa ngôn ngữ giao diện (1), Lịch & kế hoạch (1), Phát âm & khẩu hình (1)
 - Khai báo: `Dict` :2244, `NB` :2315, `saveMenu` :2329, `nbSaveTo` :2338, `dictCard` :2343, `WordPop` :2363, `NBT` :2459, `nbState` :2467, `nbWords` :2468, `nbPron` :2472, `renderNotebook` :2473, `nbStart` :2535, `renderNbStudy` :2555, `nbLookup` :2587, `nbAct` :2598
 
 ## Đọc báo song ngữ  `[news]`
 - Ở: data/news.js, index.html · Nếu tách: `features/news.js (bài báo đã tách: data/news.js)`
-- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Lịch & kế hoạch (2), Tra từ & sổ từ vựng (2), Phát âm & khẩu hình (1), Lịch sử học (1), Khung trang & điều hướng (1), Giọng đọc & phiên âm IPA/pinyin (1)
+- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Lịch & kế hoạch (2), Tra từ & sổ từ vựng (2), Phát âm & khẩu hình (1), Khung trang & điều hướng (1), Giọng đọc & phiên âm IPA/pinyin (1), Lịch sử học (1)
 - Khai báo: `NEWS` data/news.js:4, `newsState` :2684, `newsUi` :2685, `newsAll` :2686, `newsTokens` :2687, `renderNews` :2695, `renderNewsArticle` :2720, `renderNewsPaste` :2742, `newsAct` :2754
 
 ## Lịch sử học  `[hist]`
@@ -75,7 +75,7 @@ Tổng: 364 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Khung trang & điều hướng  `[shell]`
 - Ở: index.html · Nếu tách: `app/render.js, app/router.js, app/header.js`
-- Gọi sang: Tiến độ bài học (20), Lưu trữ & tiện ích chung (8), Trang chủ (7), Dữ liệu bài học (6), Lịch & kế hoạch (5), Lịch sử học (3), Đọc báo song ngữ (3), Từ vựng theo chủ đề (3), Thành tựu & hồ sơ (3), Nhạc lofi & âm thanh (3), Giao diện điện thoại & cài ứng dụng (2), Phát âm & khẩu hình (2), Đa ngôn ngữ giao diện (2), Giọng đọc & phiên âm IPA/pinyin (1), Bài hội thoại (1), Pomodoro & chuông (1), Tìm kiếm (1)
+- Gọi sang: Tiến độ bài học (20), Lưu trữ & tiện ích chung (8), Trang chủ (7), Dữ liệu bài học (6), Lịch & kế hoạch (5), Đọc báo song ngữ (3), Từ vựng theo chủ đề (3), Lịch sử học (3), Thành tựu & hồ sơ (3), Nhạc lofi & âm thanh (3), Phát âm & khẩu hình (2), Giao diện điện thoại & cài ứng dụng (2), Đa ngôn ngữ giao diện (2), Giọng đọc & phiên âm IPA/pinyin (1), Bài hội thoại (1), Pomodoro & chuông (1), Tìm kiếm (1)
 - Khai báo: `LOGO_INTRO` :2951, `menuClear` :2954, `placeBack` :2965, `gateFix` :2989, `histTrack` :2995, `render` :3008, `SECTIONS` :3049, `secName` :3063, `header` :3064, `LANGS` :3081, `ICON_SEARCH` :3088, `searchChip` :3089, `homePlanChip` :3096, `REPEAT_NAMES` :3107, `ICON_GEAR` :3109, `SETG_ITEMS` :3110, `setgHtml` :3117, `fitMenu` :3234, `sidebar` :3236, `Route` :5206
 
 ## Trang chủ  `[home]`
@@ -95,7 +95,7 @@ Tổng: 364 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Từ vựng theo chủ đề  `[vt]`
 - Ở: data/vocab-topics.js, index.html · Nếu tách: `pages/vocab-topics.js (dữ liệu đã tách: data/vocab-topics.js)`
-- Gọi sang: Lưu trữ & tiện ích chung (11), Tiến độ bài học (11), Phát âm & khẩu hình (7), Dữ liệu bài học (4), Tra từ & sổ từ vựng (2), Giọng đọc & phiên âm IPA/pinyin (2), Bài hội thoại (2), Khung trang & điều hướng (2), Lịch sử học (1)
+- Gọi sang: Lưu trữ & tiện ích chung (11), Tiến độ bài học (11), Phát âm & khẩu hình (7), Dữ liệu bài học (4), Tra từ & sổ từ vựng (2), Bài hội thoại (2), Giọng đọc & phiên âm IPA/pinyin (2), Khung trang & điều hướng (2), Lịch sử học (1)
 - Khai báo: `VT_RAW` data/vocab-topics.js:4, `VT_TOPICS` :3961, `VT_PART` :3976, `vtState` :3977, `vtToday` :3983, `vtWeek` :3984, `vtKey` :3985, `vtStreak` :3986, `vtLevel` :3992, `vtAddXP` :3993, `vtLearned` :3997, `vtTopicDone` :3998, `VT_BADGES` :3999, `vtBadges` :4009, `vtItems` :4010, `vtStats` :4011, `renderVT` :4020, `renderVTTopic` :4041, `vtOrder` :4090, `vtQuizMake` :4091, `renderVTRank` :4100, `BOARD_CFG` :4120, `Board` :4121, `vtAct` :4150, `renderVocabSection` :4337
 
 ## Thành tựu & hồ sơ  `[ach]`
