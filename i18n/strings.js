@@ -833,3 +833,19 @@ Object.assign(I18N_DICT, {
 });
 
 I18N_RX.unshift([/^(\d+\/\d+\/\d+): (\d+) hoạt động$/, "$1: $2 activities", "$1：$2 项活动"], [/^(Tiếng Anh|Tiếng Trung) · ([\d.,]+) XP$/, (m, a, n) => [(a === "Tiếng Anh" ? "English" : "Chinese") + " · " + n + " XP", (a === "Tiếng Anh" ? "英语" : "中文") + " · " + n + " XP"]]);
+
+/* Tóm tắt bài báo (05/12/2026) */
+Object.assign(I18N_DICT, {
+  "Một chiếc xe buýt chở sách đến các làng xa thư viện, giúp trẻ em có sách để đọc.": ["A bus carries books to villages far from any library, so children have something to read.", "一辆满载图书的公交车开往远离图书馆的村庄，让孩子们有书可读。"],
+  "Vì sao mèo ngủ nhiều: tiết kiệm năng lượng để săn mồi, và phần lớn là ngủ nông.": ["Why cats sleep so much: saving energy for hunting, and most of it is light sleep.", "猫为什么这么爱睡：为捕猎节省体力，而且大多是浅睡。"],
+  "Các thành phố trồng thêm cây để giảm nắng nóng: cây tạo bóng mát và làm mát không khí.": ["Cities plant more trees to fight the heat: trees give shade and cool the air.", "城市多种树来降温：树木带来阴凉，也让空气变凉。"],
+  "Làm việc 4 ngày một tuần: nhiều nơi thử nghiệm, nhân viên vui hơn nhưng không hợp với mọi ngành nghề.": ["The four-day week: many places are trying it; staff are happier, but it doesn't suit every job.", "每周工作四天：很多地方在试行，员工更开心，但并不适合所有行业。"],
+  "Điện thoại ảnh hưởng đến giấc ngủ thế nào và vài thói quen giúp ngủ ngon hơn.": ["How your phone affects your sleep, and a few habits that help you sleep better.", "手机如何影响睡眠，以及几个帮你睡得更好的习惯。"],
+  "Hàng quán vỉa hè dùng mã QR, ứng dụng giao đồ ăn và mạng xã hội để bán hàng.": ["Street food stalls use QR codes, delivery apps and social media to sell.", "路边小吃摊用二维码、外卖应用和社交媒体做生意。"],
+  "Gần nhà mở một công viên mới: buổi sáng người già tập thể dục, buổi chiều trẻ em chơi đùa.": ["A new park opens nearby: older people exercise in the morning, children play in the afternoon.", "家附近开了一个新公园：早上老人锻炼，下午孩子们玩耍。"],
+  "Ngày càng nhiều người trẻ đạp xe: vừa tập thể dục, vừa tránh tắc đường và bảo vệ môi trường.": ["More and more young people cycle: it's exercise, avoids traffic jams and protects the environment.", "越来越多的年轻人骑自行车：既锻炼身体，又能避开堵车、保护环境。"],
+  "Đồ ăn giao tận nơi thay đổi cuộc sống: tiện lợi nhưng cũng có mặt trái như rác thải và ăn uống thiếu cân bằng.": ["Food delivery has changed daily life: convenient, but with downsides like waste and unbalanced eating.", "外卖改变了生活：方便，但也有垃圾多、饮食不均衡等问题。"],
+  "Vườn trên mái nhà ở thành phố: làm mát toà nhà, giảm tiếng ồn và là nơi hàng xóm gặp gỡ.": ["Rooftop gardens in the city cool buildings, cut noise and give neighbours a place to meet.", "城市屋顶花园：给楼房降温、减少噪音，还是邻居们见面的地方。"],
+  "Vì sao nên uống đủ nước, uống thế nào cho đúng và những hiểu lầm thường gặp.": ["Why you should drink enough water, how to do it right, and common myths.", "为什么要喝足够的水、怎样喝才对，以及常见的误区。"],
+  "Trí tuệ nhân tạo vào lớp học: hỗ trợ học sinh và giáo viên, nhưng cũng đặt ra câu hỏi về cách dùng cho đúng.": ["AI comes into the classroom: it helps students and teachers, but raises questions about using it well.", "人工智能走进课堂：帮助学生和老师，但也带来如何正确使用的问题。"],
+});

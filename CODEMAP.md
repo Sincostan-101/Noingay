@@ -10,8 +10,8 @@ Tổng: 364 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Dữ liệu bài học  `[data]`
 - Ở: data/lessons.js, data/pron.js, data/vocab-work.js, i18n/lessons-l10n.js, i18n/pron-l10n.js, index.html · Nếu tách: `đã tách: data/lessons.js, data/pron.js, data/vocab-work.js`
-- Gọi sang: Lưu trữ & tiện ích chung (2), Chưa phân nhóm (1)
-- Khai báo: `LESSONS` data/lessons.js:4, `UNITS` data/lessons.js:1650, `LESSON_ORDER` data/lessons.js:1663, `snd` data/pron.js:4, `PRON_RAW` data/pron.js:5, `pItem` data/pron.js:252, `PRON_GROUPS` data/pron.js:259, `PRON` data/pron.js:259, `PSTEP_NAMES` data/pron.js:281, `VOCAB_RAW` data/vocab-work.js:4, `VOCAB_LV` data/vocab-work.js:48, `WORK_INDS` data/vocab-work.js:92, `WORK_EN` data/vocab-work.js:96, `WORK_ZH` data/vocab-work.js:170, `WORK_VOCAB` data/vocab-work.js:244, `LES_L10N` i18n/lessons-l10n.js:4, `LesL10n` i18n/lessons-l10n.js:164, `PRON_L10N` i18n/pron-l10n.js:5, `PronL10n` i18n/pron-l10n.js:1058, `VOCAB` :1003, `vocabOf` :1004, `lvTag` :1011, `LANG_INFO` :1018, `STEP_NAMES` :1022
+- Gọi sang: Lưu trữ & tiện ích chung (2)
+- Khai báo: `LESSONS` data/lessons.js:4, `UNITS` data/lessons.js:1650, `LESSON_ORDER` data/lessons.js:1663, `snd` data/pron.js:4, `PRON_RAW` data/pron.js:5, `pItem` data/pron.js:252, `PRON_GROUPS` data/pron.js:259, `PRON` data/pron.js:259, `PSTEP_NAMES` data/pron.js:281, `VOCAB_RAW` data/vocab-work.js:4, `VOCAB_LV` data/vocab-work.js:48, `WORK_INDS` data/vocab-work.js:92, `WORK_EN` data/vocab-work.js:96, `WORK_ZH` data/vocab-work.js:170, `WORK_VOCAB` data/vocab-work.js:244, `LES_L10N` i18n/lessons-l10n.js:4, `LesL10n` i18n/lessons-l10n.js:164, `PRON_L10N` i18n/pron-l10n.js:5, `PRON_GL` i18n/pron-l10n.js:1057, `PronL10n` i18n/pron-l10n.js:1058, `VOCAB` :1003, `vocabOf` :1004, `lvTag` :1011, `LANG_INFO` :1018, `STEP_NAMES` :1022
 
 ## Lưu trữ & tiện ích chung  `[core]`
 - Ở: index.html · Nếu tách: `core/store.js, core/utils.js`
@@ -35,7 +35,7 @@ Tổng: 364 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Ghi âm micro  `[rec]`
 - Ở: index.html · Nếu tách: `speech/recorder.js`
-- Gọi sang: Bài hội thoại (1), Dữ liệu bài học (1)
+- Gọi sang: Dữ liệu bài học (1), Bài hội thoại (1)
 - Khai báo: `SR` :1607, `Rec` :1608
 
 ## Chấm điểm & phân tích phát âm  `[score]`
@@ -60,7 +60,7 @@ Tổng: 364 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Đọc báo song ngữ  `[news]`
 - Ở: data/news.js, index.html · Nếu tách: `features/news.js (bài báo đã tách: data/news.js)`
-- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Tra từ & sổ từ vựng (2), Lịch & kế hoạch (2), Phát âm & khẩu hình (1), Khung trang & điều hướng (1), Lịch sử học (1), Giọng đọc & phiên âm IPA/pinyin (1)
+- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Lịch & kế hoạch (2), Tra từ & sổ từ vựng (2), Phát âm & khẩu hình (1), Lịch sử học (1), Khung trang & điều hướng (1), Giọng đọc & phiên âm IPA/pinyin (1)
 - Khai báo: `NEWS` data/news.js:4, `newsState` :2684, `newsUi` :2685, `newsAll` :2686, `newsTokens` :2687, `renderNews` :2695, `renderNewsArticle` :2720, `renderNewsPaste` :2742, `newsAct` :2754
 
 ## Lịch sử học  `[hist]`
@@ -75,12 +75,12 @@ Tổng: 364 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Khung trang & điều hướng  `[shell]`
 - Ở: index.html · Nếu tách: `app/render.js, app/router.js, app/header.js`
-- Gọi sang: Tiến độ bài học (20), Lưu trữ & tiện ích chung (8), Trang chủ (7), Dữ liệu bài học (6), Lịch & kế hoạch (5), Lịch sử học (3), Đọc báo song ngữ (3), Từ vựng theo chủ đề (3), Thành tựu & hồ sơ (3), Nhạc lofi & âm thanh (3), Phát âm & khẩu hình (2), Giao diện điện thoại & cài ứng dụng (2), Đa ngôn ngữ giao diện (2), Giọng đọc & phiên âm IPA/pinyin (1), Bài hội thoại (1), Pomodoro & chuông (1), Tìm kiếm (1)
+- Gọi sang: Tiến độ bài học (20), Lưu trữ & tiện ích chung (8), Trang chủ (7), Dữ liệu bài học (6), Lịch & kế hoạch (5), Lịch sử học (3), Đọc báo song ngữ (3), Từ vựng theo chủ đề (3), Thành tựu & hồ sơ (3), Nhạc lofi & âm thanh (3), Giao diện điện thoại & cài ứng dụng (2), Phát âm & khẩu hình (2), Đa ngôn ngữ giao diện (2), Giọng đọc & phiên âm IPA/pinyin (1), Bài hội thoại (1), Pomodoro & chuông (1), Tìm kiếm (1)
 - Khai báo: `LOGO_INTRO` :2951, `menuClear` :2954, `placeBack` :2965, `gateFix` :2989, `histTrack` :2995, `render` :3008, `SECTIONS` :3049, `secName` :3063, `header` :3064, `LANGS` :3081, `ICON_SEARCH` :3088, `searchChip` :3089, `homePlanChip` :3096, `REPEAT_NAMES` :3107, `ICON_GEAR` :3109, `SETG_ITEMS` :3110, `setgHtml` :3117, `fitMenu` :3234, `sidebar` :3236, `Route` :5206
 
 ## Trang chủ  `[home]`
 - Ở: features/today.js, index.html · Nếu tách: `pages/home.js`
-- Gọi sang: Tiến độ bài học (19), Khung trang & điều hướng (7), Dữ liệu bài học (5), Lưu trữ & tiện ích chung (5), Lịch & kế hoạch (4), Phát âm & khẩu hình (2), Từ vựng theo chủ đề (1), Lịch sử học (1), Gợi ý lộ trình (1), Hiệu ứng lá rơi (1)
+- Gọi sang: Tiến độ bài học (19), Khung trang & điều hướng (7), Dữ liệu bài học (5), Lưu trữ & tiện ích chung (5), Lịch & kế hoạch (4), Phát âm & khẩu hình (2), Lịch sử học (1), Từ vựng theo chủ đề (1), Hiệu ứng lá rơi (1), Gợi ý lộ trình (1)
 - Khai báo: `Today` features/today.js:9, `renderComing` :3244, `renderHome` :3250, `WORK_SOON` :3275, `renderWorkHome` :3276, `HOME_QUOTES` :4687, `greeting` :4696, `renderLanding` :4697, `SECTION_DESC` :4727, `_I` :4728, `SECTION_ICONS` :4729
 
 ## Phát âm & khẩu hình  `[pron]`
@@ -120,10 +120,5 @@ Tổng: 364 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Giao diện điện thoại & cài ứng dụng  `[mobile]`
 - Ở: mobile/mobile.js · Nếu tách: `đã tách: mobile/mobile.js, mobile/mobile.css, sw.js, manifest.webmanifest`
-- Gọi sang: Tiến độ bài học (8), Khung trang & điều hướng (4), Trang chủ (3), Lưu trữ & tiện ích chung (2), Dữ liệu bài học (2)
+- Gọi sang: Tiến độ bài học (8), Khung trang & điều hướng (4), Trang chủ (3), Dữ liệu bài học (2), Lưu trữ & tiện ích chung (2)
 - Khai báo: `Mobile` mobile/mobile.js:9
-
-## Chưa phân nhóm  `[?]`
-- Ở: i18n/pron-l10n.js · Nếu tách: `(gán nhóm trong tools/modules.json)`
-- Không gọi nhóm khác
-- Khai báo: `PRON_GL` i18n/pron-l10n.js:1057
