@@ -64,7 +64,8 @@ const Avatar = {
       <div class="ave-h"><b>Đổi ảnh đại diện</b><button class="btn small" data-act="avclose">Xong</button></div>
       <div class="ave-top"><div class="ave-prev">${this.html(110)}</div>
         <div class="ave-side"><div class="seg ave-tabs">${tabs}</div>${body}</div></div>
-      ${`<div class="ave-h2" id="ave-bg"><b>Nền</b><span>${a.kind === "img" ? "Bạn đang dùng ảnh của mình nên nền bị ảnh che. Chọn nền sẽ chuyển về ảnh Mặc định." : "Dùng cho ảnh mặc định và biểu tượng"}</span></div>
+      ${`<div class="ave-h2" id="ave-bg"><b>Nền</b></div>
+      <div class="ave-warn"><span aria-hidden="true">⚠️</span><span><b>Lưu ý:</b> ảnh nền chỉ dùng được với avatar có sẵn của web (⭐ Mặc định hoặc 😊 Biểu tượng). Ảnh bạn tự tải lên sẽ che kín nền.${a.kind === "img" ? " Bạn đang dùng ảnh của mình, nên khi chọn nền, avatar sẽ tự chuyển về ảnh Mặc định." : ""}</span></div>
       <div class="ave-bgs">${AvBgs.COLORS.map(c => `<button data-act="avbg" data-v="${c.id}" style="--c:${c.id}" aria-pressed="${a.bg === c.id}" aria-label="Màu ${c.id}"></button>`).join("")}</div>
       <div class="ave-scenes">${AvBgs.SCENES.map(c => `<button data-act="avbg" data-v="${c.id}" aria-pressed="${a.bg === c.id}"><i style="background:${c.css.replace(/"/g, "&quot;")}"></i><small>${c.name}</small></button>`).join("")}</div>`}
       <div class="ave-h2"><b>Khung ảnh</b><span>Đã mở ${open}/${this.FRAMES.length} · học thêm để mở khung mới</span></div>
@@ -91,7 +92,7 @@ const Avatar = {
     const a = this.get(), v = el.dataset.v;
     if(act === "avedit"){
       /* bấm ảnh: bật/tắt bảng; bấm nút "Chỉnh sửa ảnh đại diện" / "Chỉnh sửa ảnh nền": mở bảng và cuộn tới đúng phần */
-      ui.avEdit = v ? true : !ui.avEdit; if(v === "av") ui.avTab = a.kind; render();
+      ui.avEdit = v ? true : !ui.avEdit; if(ui.avEdit) ui.cvEdit = false; if(v === "av") ui.avTab = a.kind; render();
       if(ui.avEdit){ const e = document.querySelector(v === "bg" ? "#ave-bg" : ".ave"); if(e) e.scrollIntoView({behavior:"smooth", block:"start"}); }
       return true; }
     if(act === "avclose"){ ui.avEdit = false; render(); return true; }

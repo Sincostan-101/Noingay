@@ -1,0 +1,18 @@
+/* ===================== ẢNH BÌA KHUNG HỒ SƠ — xem features/cover.js ===================== */
+.prof-head{position:relative;overflow:hidden}
+.prof-cover{flex:0 0 calc(100% + 40px);max-width:none;height:150px;margin:-18px -20px 0;position:relative;background-size:cover!important;background-position:center!important}
+.prof-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.18))}
+.prof-cover-btn{position:absolute;right:12px;top:12px;z-index:2;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);cursor:pointer}
+.prof-cover-btn:hover{background:rgba(0,0,0,.6)}
+.prof-cover + .prof-avwrap{margin-top:-52px;align-items:flex-start;position:relative;z-index:1}
+.prof-cover + .prof-avwrap .prof-avbtn{background:var(--surface);border-radius:50%;box-shadow:0 0 0 4px var(--surface)}
+.prof-cover + .prof-avwrap .prof-avact{margin-top:62px}
+.cve-prev{height:110px;border-radius:14px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px;background-size:cover!important;background-position:center!important}
+.cve-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.cve-grid button{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:6px;font:inherit;cursor:pointer}
+.cve-grid i{display:block;height:44px;border-radius:9px;background-size:cover!important;background-position:center!important}
+.cve-grid small{font-size:12px;font-weight:600;text-align:center}
+.cve-grid button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft)}
+.ave-warn{display:flex;gap:8px;align-items:flex-start;background:var(--warn-soft,#fff1d2);color:var(--warn,#a86500);border:1px solid currentColor;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45}
+.ave-warn b{color:inherit}
+@media (max-width:700px){.prof-cover{flex-basis:calc(100% + 28px);height:110px;margin:-14px -14px 0}.cve-grid{grid-template-columns:repeat(2,1fr)}.prof-cover + .prof-avwrap{margin-top:-44px}.prof-cover + .prof-avwrap .prof-avact{margin-top:54px}}
