@@ -64,7 +64,6 @@ const Mobile = {
           ? `<button data-act="section" data-v="${s.id}" ${ui.section === s.id ? 'aria-current="page"' : ""}><span class="si" aria-hidden="true">${SECTION_ICONS[s.id] || ""}</span><span class="st"><b>${esc(secName(s))}</b><small>${esc(SECTION_DESC[s.id] || "")}</small></span></button>`
           : `<div class="soon"><span class="si" aria-hidden="true">${SECTION_ICONS[s.id] || ""}</span><span class="st"><b>${esc(secName(s))}</b><small>Sắp có</small></span></div>`).join("")}
           <button data-act="section" data-v="history" ${ui.section === "history" ? 'aria-current="page"' : ""}><span class="si" aria-hidden="true">🕘</span><span class="st"><b>Lịch sử học</b><small>Các bài và hoạt động bạn đã làm</small></span></button>
-          <button data-act="section" data-v="privacy" ${ui.section === "privacy" ? 'aria-current="page"' : ""}><span class="si" aria-hidden="true">🔒</span><span class="st"><b>Quyền riêng tư</b><small>Dữ liệu của bạn ở đâu và cách xoá</small></span></button>
         </div>
       </div>`;
   },
