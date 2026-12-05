@@ -2367,6 +2367,8 @@ const WordPop = {
     return el;
   },
   open(text, rect, lang){
+    /* phần Phát âm không hiện bảng tra từ (05/12/2026): bấm từ chỉ để nghe */
+    if(ui.section === "pron") return;
     text = String(text || "").trim().replace(/\s+/g, " "); if(!text || text.length > 300) return;
     lang = lang || Dict.detect(text);
     if(lang !== "vi" && text.split(" ").length <= 4){ const n = Dict.norm(text, lang); if(n) text = n; }
