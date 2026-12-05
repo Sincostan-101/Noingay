@@ -19,7 +19,7 @@ const Cover = {
     const c = this.get(), on = (k, id) => c.kind === k && (id === undefined || c.id === id);
     const prev = this.css();
     return `<section class="ave cve" aria-label="Chỉnh sửa ảnh bìa">
-      <div class="ave-h"><b>Ảnh bìa khung Hồ sơ</b><button class="btn small" data-act="cvclose">Xong</button></div>
+      <div class="ave-h"><b>🏞️ Chỉnh sửa ảnh bìa</b><button class="btn small" data-act="cvclose">Xong</button></div>
       <div class="cve-prev" style="${prev ? `background:${prev.replace(/"/g, "&quot;")}` : ""}">${prev ? "" : "<span>Chưa có ảnh bìa</span>"}</div>
       <div class="ave-up">
         <label class="btn"><input type="file" accept="image/*" data-cvfile hidden>📷 Chọn ảnh từ máy</label>
@@ -44,7 +44,7 @@ const Cover = {
   },
   act(act, el){
     const c = this.get();
-    if(act === "cvedit"){ ui.cvEdit = true; ui.avEdit = false; render(); const e = document.querySelector(".cve"); if(e) e.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+    if(act === "cvedit"){ ui.cvEdit = true; ui.avEdit = false; ui.ncEdit = false; render(); const e = document.querySelector(".cve"); if(e) e.scrollIntoView({behavior:"smooth", block:"start"}); return; }
     if(act === "cvclose"){ ui.cvEdit = false; render(); return; }
     if(act === "cvset"){ c.kind = el.dataset.k; if(el.dataset.v) c.id = el.dataset.v; saveStore(); render(); return; }
     if(act === "cvdelimg"){ delete c.img; if(c.kind === "img") c.kind = "none"; saveStore(); render(); return; }

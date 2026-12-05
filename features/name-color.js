@@ -17,12 +17,25 @@ const NameColor = {
   ],
   cur(){ const id = (store.vocab && store.vocab.nameColor) || "ink"; return this.LIST.find(x => x.id === id) || this.LIST[0]; },
   attr(){ const n = this.cur(); return n.g ? `class="nc-grad" style="--ncg:${n.g}"` : `style="color:${n.c}"`; },
+  editor(){
+    const v = vtState();
+    return `<section class="ave nce" aria-label="Màu tên">
+      <div class="ave-h"><b>🎨 Màu tên</b><button class="btn small" data-act="ncclose">Xong</button></div>
+      <div class="nce-prev"><span ${this.attr()}>${esc(v.name || "Người học SFY")}</span></div>
+      <div class="ave-h2"><b>Màu trơn</b></div>
+      <div class="nc-row">${this.LIST.filter(x => !x.g).map(x => this.sw(x)).join("")}</div>
+      <div class="ave-h2"><b>Màu chuyển sắc</b><span>có ánh sáng chạy qua chữ</span></div>
+      <div class="nc-row">${this.LIST.filter(x => x.g).map(x => this.sw(x)).join("")}</div>
+    </section>`;
+  },
+  sw(x){ const cur = this.cur().id; return `<button data-act="ncset" data-v="${x.id}" aria-pressed="${cur === x.id}" title="${x.name}" aria-label="${x.name}" style="--sw:${x.g || x.c}"></button>`; },
   picker(){
     const cur = this.cur().id;
     return `<div class="nc-row" role="group" aria-label="Màu tên"><span>🎨 Màu tên</span>${this.LIST.map(x => `<button data-act="ncset" data-v="${x.id}" aria-pressed="${cur === x.id}" title="${x.name}" aria-label="${x.name}" style="--sw:${x.g || x.c}"></button>`).join("")}</div>`;
   }
 };
 document.addEventListener("click", ev => {
+  if(ev.target.closest("[data-act='ncclose']")){ ui.ncEdit = false; render(); return; }
   const el = ev.target.closest("[data-act='ncset']"); if(!el) return;
   vtState().nameColor = el.dataset.v; saveStore(); render();
 });

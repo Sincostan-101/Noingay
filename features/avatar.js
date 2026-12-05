@@ -92,7 +92,7 @@ const Avatar = {
     const a = this.get(), v = el.dataset.v;
     if(act === "avedit"){
       /* bấm ảnh: bật/tắt bảng; bấm nút "Chỉnh sửa ảnh đại diện" / "Chỉnh sửa ảnh nền": mở bảng và cuộn tới đúng phần */
-      const m = v || "av"; ui.avEdit = ui.avEdit === m && !v ? false : m; if(ui.avEdit){ ui.cvEdit = false; if(m === "av") ui.avTab = a.kind; } render();
+      const m = v || "av"; ui.avEdit = ui.avEdit === m && !v ? false : m; if(ui.avEdit){ ui.cvEdit = false; ui.ncEdit = false; if(m === "av") ui.avTab = a.kind; } render();
       if(ui.avEdit){ const e = document.querySelector(".ave"); if(e) e.scrollIntoView({behavior:"smooth", block:"start"}); }
       return true; }
     if(act === "avclose"){ ui.avEdit = false; render(); return true; }

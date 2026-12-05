@@ -1,6 +1,6 @@
 /* ===================== ẢNH BÌA KHUNG HỒ SƠ — xem features/cover.js ===================== */
-.prof-head{position:relative;overflow:hidden}
-.prof-cover{flex:0 0 calc(100% + 40px);max-width:none;height:150px;margin:-18px -20px 0;position:relative;background-size:cover!important;background-position:center!important}
+.prof-head{position:relative}
+.prof-cover{flex:0 0 calc(100% + 40px);max-width:none;height:150px;margin:-18px -20px 0;border-radius:19px 19px 0 0;overflow:hidden;position:relative;background-size:cover!important;background-position:center!important}
 .prof-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.18))}
 .prof-cover-btn{position:absolute;right:12px;top:12px;z-index:2;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);cursor:pointer}
 .prof-cover-btn:hover{background:rgba(0,0,0,.6)}
@@ -24,3 +24,19 @@
 .nc-row span{margin-right:4px}
 .nc-row button{width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);background:var(--sw);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
 .nc-row button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent);transform:scale(1.12)}
+.nce-prev{text-align:center;font-size:30px;font-weight:800;letter-spacing:-.02em;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.nce .nc-row{margin:0;gap:10px}
+.nce .nc-row button{width:36px;height:36px}
+/* nút "Chỉnh sửa hồ sơ" (features/prof-edit.js) */
+.pe{position:relative}
+.prof-avact .pe-btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pe-chev{font-size:12px;transition:transform .2s}
+.pe-btn[aria-expanded="true"] .pe-chev{transform:rotate(180deg)}
+.pe-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(300px,calc(100vw - 40px));background:linear-gradient(var(--surface),var(--surface)),var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 48px -18px rgba(0,0,0,.45);padding:6px;display:flex;flex-direction:column;gap:2px;animation:peIn .18s cubic-bezier(.3,1.3,.5,1)}
+@keyframes peIn{from{opacity:0;transform:translateY(-6px)}}
+.pe-menu button{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--ink);text-align:left;padding:9px 10px;border-radius:12px;font:inherit;cursor:pointer}
+.pe-menu button:hover,.pe-menu button[aria-current="true"]{background:var(--accent-soft)}
+.pe-i{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);font-size:18px}
+.pe-t{display:flex;flex-direction:column;min-width:0}.pe-t b{font-size:14.5px}.pe-t small{font-size:12px;color:var(--muted)}
+@media (max-width:700px){.pe-menu{left:auto;right:0}}
+.prof-avact{align-self:center}
