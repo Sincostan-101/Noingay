@@ -972,7 +972,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="data/pron.js?v=4abec9d0"></script>
 <script src="data/vocab-work.js?v=8ae7e990"></script>
 <script src="data/ipa.js?v=f4a4a2d1"></script>
-<script src="i18n/strings.js?v=1950d1cd"></script>
+<script src="i18n/strings.js?v=d6f4e5c9"></script>
 <script src="data/news.js?v=01a71f6a"></script>
 <script src="data/vocab-topics.js?v=7fce3175"></script>
 <script src="features/cropper.js?v=33852035"></script>
@@ -983,6 +983,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="features/name-color.js?v=1d73f5fd"></script>
 <script src="features/prof-edit.js?v=57f32993"></script>
 <script src="features/pron-ex.js?v=64fa0055"></script>
+<script src="features/auto-tr.js?v=863657b4"></script>
 <script src="features/today.js?v=bc5db332"></script>
 <script src="mobile/mobile.js?v=a0d889ae"></script>
 <script>
@@ -2205,12 +2206,15 @@ const I18N = {
   node(n){
     if(n.nodeType === 3){
       const v = n.nodeValue, s = v.trim(); if(!s || !/[a-zà-ỹđ]/i.test(s)) return;
-      const t = this.t(s.replace(/\s+/g, " "));
+      const s2 = s.replace(/\s+/g, " ");
+      let t = this.t(s2);
+      /* không có bản dịch soạn tay: dịch máy phần còn lại (features/auto-tr.js) */
+      if(t === s2 && typeof AutoTr !== "undefined") t = AutoTr.get(s2, this.lang(), n.parentElement);
       if(t !== s && t !== s.replace(/\s+/g, " ")) n.nodeValue = v.replace(s, t);
       return;
     }
     if(n.nodeType !== 1 || n.tagName === "SCRIPT" || n.tagName === "STYLE") return;
-    for(const a of ["title", "placeholder", "aria-label"]){ const v = n.getAttribute(a); if(v){ const t = this.t(v); if(t !== v) n.setAttribute(a, t); } }
+    for(const a of ["title", "placeholder", "aria-label"]){ const v = n.getAttribute(a); if(v){ let t = this.t(v); if(t === v && typeof AutoTr !== "undefined") t = AutoTr.get(v, this.lang(), n); if(t !== v) n.setAttribute(a, t); } }
     for(let c = n.firstChild; c; c = c.nextSibling) this.node(c);
   },
   apply(root){ if(this.lang() === "vi") return; this.node(root || document.body); },
