@@ -45,7 +45,7 @@ const Avatar = {
   bgOf(a){ return a.kind === "img" ? "transparent" : a.kind === "emoji" ? "var(--accent-soft)" : a.bg; },
   html(px, frame){
     const a = this.get(), fr = frame || a.frame;
-    return `<span class="av fr-${fr}" style="--s:${px}px"><span class="av-in" style="--avbg:${this.bgOf(a)}">${this.inner()}</span></span>`;
+    return `<span class="av fr-${fr}" style="--s:${px}px"><span class="av-in" style="--avbg:${this.bgOf(a)}">${this.inner()}</span>${fr === "none" ? "" : AvFrames.svg(fr)}</span>`;
   },
   editor(){
     const a = this.get(), st = this.stats(), t = ui.avTab || "img";
