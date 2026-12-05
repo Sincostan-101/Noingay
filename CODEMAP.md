@@ -35,7 +35,7 @@ Tổng: 366 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Ghi âm micro  `[rec]`
 - Ở: index.html · Nếu tách: `speech/recorder.js`
-- Gọi sang: Dữ liệu bài học (1), Bài hội thoại (1)
+- Gọi sang: Bài hội thoại (1), Dữ liệu bài học (1)
 - Khai báo: `SR` :1608, `Rec` :1609
 
 ## Chấm điểm & phân tích phát âm  `[score]`
@@ -60,7 +60,7 @@ Tổng: 366 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Đọc báo song ngữ  `[news]`
 - Ở: data/news.js, index.html · Nếu tách: `features/news.js (bài báo đã tách: data/news.js)`
-- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Lịch & kế hoạch (2), Tra từ & sổ từ vựng (2), Phát âm & khẩu hình (1), Khung trang & điều hướng (1), Lịch sử học (1), Giọng đọc & phiên âm IPA/pinyin (1)
+- Gọi sang: Lưu trữ & tiện ích chung (6), Tiến độ bài học (4), Tra từ & sổ từ vựng (2), Lịch & kế hoạch (2), Phát âm & khẩu hình (1), Khung trang & điều hướng (1), Giọng đọc & phiên âm IPA/pinyin (1), Lịch sử học (1)
 - Khai báo: `NEWS` data/news.js:4, `newsState` :2685, `newsUi` :2686, `newsAll` :2687, `newsTokens` :2688, `renderNews` :2696, `renderNewsArticle` :2721, `renderNewsPaste` :2743, `newsAct` :2755
 
 ## Lịch sử học  `[hist]`
@@ -75,12 +75,12 @@ Tổng: 366 khai báo cấp cao, 23 nhóm. File: index.html (khung, CSS, logic) 
 
 ## Khung trang & điều hướng  `[shell]`
 - Ở: index.html · Nếu tách: `app/render.js, app/router.js, app/header.js`
-- Gọi sang: Tiến độ bài học (20), Lưu trữ & tiện ích chung (8), Trang chủ (7), Dữ liệu bài học (7), Lịch & kế hoạch (5), Từ vựng theo chủ đề (3), Lịch sử học (3), Đọc báo song ngữ (3), Nhạc lofi & âm thanh (3), Thành tựu & hồ sơ (3), Phát âm & khẩu hình (2), Giao diện điện thoại & cài ứng dụng (2), Đa ngôn ngữ giao diện (2), Giọng đọc & phiên âm IPA/pinyin (1), Bài hội thoại (1), Pomodoro & chuông (1), Tìm kiếm (1)
+- Gọi sang: Tiến độ bài học (20), Lưu trữ & tiện ích chung (8), Trang chủ (7), Dữ liệu bài học (7), Lịch & kế hoạch (5), Đọc báo song ngữ (3), Từ vựng theo chủ đề (3), Lịch sử học (3), Nhạc lofi & âm thanh (3), Thành tựu & hồ sơ (3), Phát âm & khẩu hình (2), Giao diện điện thoại & cài ứng dụng (2), Đa ngôn ngữ giao diện (2), Giọng đọc & phiên âm IPA/pinyin (1), Bài hội thoại (1), Pomodoro & chuông (1), Tìm kiếm (1)
 - Khai báo: `LOGO_INTRO` :2952, `menuClear` :2955, `placeBack` :2966, `gateFix` :2990, `histTrack` :2996, `render` :3009, `SECTIONS` :3051, `secName` :3065, `header` :3066, `LANGS` :3083, `ICON_SEARCH` :3090, `searchChip` :3091, `homePlanChip` :3098, `REPEAT_NAMES` :3109, `ICON_GEAR` :3111, `SETG_ITEMS` :3112, `setgHtml` :3119, `fitMenu` :3236, `sidebar` :3238, `Route` :5208
 
 ## Trang chủ  `[home]`
 - Ở: features/today.js, index.html · Nếu tách: `pages/home.js`
-- Gọi sang: Tiến độ bài học (19), Khung trang & điều hướng (7), Dữ liệu bài học (5), Lưu trữ & tiện ích chung (5), Lịch & kế hoạch (4), Phát âm & khẩu hình (2), Lịch sử học (1), Từ vựng theo chủ đề (1), Hiệu ứng lá rơi (1), Gợi ý lộ trình (1)
+- Gọi sang: Tiến độ bài học (19), Khung trang & điều hướng (7), Dữ liệu bài học (5), Lưu trữ & tiện ích chung (5), Lịch & kế hoạch (4), Phát âm & khẩu hình (2), Lịch sử học (1), Từ vựng theo chủ đề (1), Gợi ý lộ trình (1), Hiệu ứng lá rơi (1)
 - Khai báo: `Today` features/today.js:9, `renderComing` :3246, `renderHome` :3252, `WORK_SOON` :3277, `renderWorkHome` :3278, `HOME_QUOTES` :4689, `greeting` :4698, `renderLanding` :4699, `SECTION_DESC` :4729, `_I` :4730, `SECTION_ICONS` :4731
 
 ## Phát âm & khẩu hình  `[pron]`
