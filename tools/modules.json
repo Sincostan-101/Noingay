@@ -87,6 +87,10 @@
 "leaf": {
 "label": "Hiệu ứng lá rơi",
 "target": "ui/leaves.js"
+},
+"mobile": {
+"label": "Giao diện điện thoại & cài ứng dụng",
+"target": "đã tách: mobile/mobile.js, mobile/mobile.css, sw.js, manifest.webmanifest"
 }
 },
 "names": {
@@ -437,6 +441,8 @@
 "Route": "shell",
 "WORK_EN": "data",
 "PRON": "data",
-"PRON_STEPS": "prog"
+"PRON_STEPS": "prog",
+"Today": "home",
+"Mobile": "mobile"
 }
 }

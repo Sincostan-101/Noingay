@@ -2,7 +2,15 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf1d9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SFY">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <title>Study for yourself</title>
@@ -943,6 +951,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 .pk-o.sel{background:var(--accent-soft);color:var(--accent)}
 .pk-o.sel i{background:var(--accent);color:#fff;box-shadow:none;animation:pkSel .35s cubic-bezier(.3,1.6,.5,1)}
 </style>
+<link rel="stylesheet" href="mobile/mobile.css?v=cddb95b5">
 </head>
 <body>
 <div class="wrap" id="app" aria-live="polite"></div>
@@ -954,6 +963,8 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="i18n/strings.js?v=81e14ff2"></script>
 <script src="data/news.js?v=01a71f6a"></script>
 <script src="data/vocab-topics.js?v=7fce3175"></script>
+<script src="features/today.js?v=bc5db332"></script>
+<script src="mobile/mobile.js?v=a0d889ae"></script>
 <script>
 /* ===================== NỘI DUNG BÀI HỌC ===================== */
 /* LESSONS, UNITS, LESSON_ORDER: xem data/lessons.js */
@@ -2998,6 +3009,7 @@ function render(){
   Player.paint();
   fitMenu();
   placeBack();
+  try{ Mobile.paint(); }catch(e){}
   const ml = document.querySelector(".mtracks [aria-pressed='true']"); if(ml && ml.scrollIntoViewIfNeeded) ml.scrollIntoViewIfNeeded(false);
 }
 const SECTIONS = [
@@ -3077,7 +3089,7 @@ function setgHtml(){
     const langRow = `<div class="pomo-sub">Ngôn ngữ giao diện</div><div class="setg-langs" role="group" aria-label="Ngôn ngữ giao diện">${UI_LANGS.map(g => `<button data-act="uilang" data-v="${g.id}" aria-pressed="${ul === g.id}"><i>${g.mark}</i>${g.name}</button>`).join("")}</div>
       ${ul !== "vi" ? `<div class="pomo-msg" style="text-align:left">Nội dung bài học (hội thoại, nghĩa của từ, giải thích) hiện vẫn bằng tiếng Việt.</div>` : ""}`;
     const histRow = `<div class="pomo-sub">Lịch sử học</div><button class="setg-row setg-link" data-act="histpage"><span>🕘 Xem lịch sử học <small>${Hist.list().length} hoạt động</small></span><span aria-hidden="true">›</span></button>`;
-    panel = `<div class="music-panel setg-panel" role="dialog" aria-label="Cài đặt"><div class="setg-h">${ICON_GEAR}<b>Cài đặt</b></div>${langRow}${groups}${histRow}
+    panel = `<div class="music-panel setg-panel" role="dialog" aria-label="Cài đặt"><div class="setg-h">${ICON_GEAR}<b>Cài đặt</b></div>${langRow}${groups}${histRow}${Mobile.installRow()}
       <div class="pomo-msg" style="text-align:left">Cài đặt được lưu trên máy này. Đổi ngôn ngữ đang học ở trang chủ.</div></div>`;
   }
   return `<div class="music setg"><button class="pomo-btn" data-act="setgopen" aria-expanded="${!!ui.setgOpen}" aria-label="Cài đặt" title="Cài đặt">${ICON_GEAR}<span class="setg-t">Cài đặt</span></button>${panel}</div>`;
@@ -4647,12 +4659,6 @@ function renderLanding(){
   const todayTasks = items.filter(x => x.kind === "task" && !x.done && x.date && x.date <= td).length;
   const todayEv = items.filter(x => x.kind === "event" && x.date === td).sort((a, b) => (a.start || "").localeCompare(b.start || ""));
   const nextEv = todayEv.find(x => !x.start || x.start >= hhmm(new Date()));
-  const last = store.prefs.last;
-  let lastHtml = "";
-  if(last){
-    const lst = last.kind === "pron" ? (PRON[last.lang] || []).find(x => x.id === last.id) : (LESSONS[last.lang] || []).find(x => x.id === last.id);
-    if(lst) lastHtml = `<button class="hcard" data-act="${last.kind === "pron" ? "popen" : "open"}" data-id="${lst.id}"><span class="hcard-k">Học tiếp</span><b>${esc(last.kind === "pron" ? lst.title + " · " + lst.sub : lst.title)}</b><span>${last.lang === "zh" ? "Tiếng Trung" : "Tiếng Anh"} · bấm để mở lại bài đang học</span></button>`;
-  }
   const quote = HOME_QUOTES[Math.floor(Date.now() / 864e5) % HOME_QUOTES.length];
   const tiles = SECTIONS.filter(s => s.id !== "home" && s.id !== "plan" && s.id !== "history").map(s => `<button class="htile ${s.ready ? "" : "soon"}" data-act="section" data-v="${s.id}">
       <span class="htile-i" aria-hidden="true">${SECTION_ICONS[s.id] || ""}</span><b>${esc(secName(s))}</b><span>${esc(SECTION_DESC[s.id] || "")}</span>${s.ready ? "" : '<em>Sắp có</em>'}</button>`).join("");
@@ -4670,7 +4676,8 @@ function renderLanding(){
       <p class="quote">“${esc(quote)}”</p>
     </div>
     <div class="hquick">
-      ${lastHtml}
+      ${Today.card()}
+    ${Today.unfinishedCard()}
       <button class="hcard" data-act="section" data-v="plan"><span class="hcard-k">Hôm nay</span><b>${todayEv.length} lịch · ${todayTasks} việc cần làm</b><span>${nextEv ? `Tiếp theo: ${nextEv.start ? nextEv.start + " " : ""}${esc(nextEv.title)}` : "Mở lịch để sắp xếp việc học"}</span></button>
       <button class="hcard" data-act="pomo"><span class="hcard-k">Pomodoro</span><b>Đã học ${store.pomo.done} lượt hôm nay</b><span>Bấm để mở đồng hồ tập trung</span></button>
     </div>

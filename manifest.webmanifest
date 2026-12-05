@@ -1,0 +1,17 @@
+{
+  "name": "SFY – Study for yourself",
+  "short_name": "SFY",
+  "description": "Học tiếng Anh, tiếng Trung: phát âm, giao tiếp, từ vựng, đọc báo.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf1d9",
+  "theme_color": "#faf1d9",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
