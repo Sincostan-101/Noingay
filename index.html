@@ -972,7 +972,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="data/pron.js?v=4abec9d0"></script>
 <script src="data/vocab-work.js?v=8ae7e990"></script>
 <script src="data/ipa.js?v=f4a4a2d1"></script>
-<script src="i18n/strings.js?v=bc7b7063"></script>
+<script src="i18n/strings.js?v=0797d122"></script>
 <script src="data/news.js?v=01a71f6a"></script>
 <script src="data/vocab-topics.js?v=7fce3175"></script>
 <script src="features/cropper.js?v=33852035"></script>
@@ -984,6 +984,7 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="features/prof-edit.js?v=57f32993"></script>
 <script src="features/pron-ex.js?v=64fa0055"></script>
 <script src="features/auto-tr.js?v=863657b4"></script>
+<script src="i18n/lessons-l10n.js?v=96207cfc"></script>
 <script src="i18n/pron-l10n.js?v=18b46ae6"></script>
 <script src="features/today.js?v=746ee382"></script>
 <script src="mobile/mobile.js?v=913075b5"></script>
@@ -2730,7 +2731,7 @@ function renderNewsArticle(a){
       <button class="chip" data-act="newstrall" aria-pressed="${split}">${split ? "📖 Chỉ xem bản gốc" : "🌐 Song ngữ"}</button>
       ${a.mine ? `<button class="chip" data-act="newsdel">🗑 Xoá bài này</button>` : ""}</div>
     <article class="news-art">
-      <div class="news-meta"><b class="news-lv">${esc(a.lv || "")}</b>${a.topic ? ` · ${esc(a.topic)}` : ""} · ${a.mine ? "Bài bạn đã dán" : "Bài luyện đọc do SFY biên soạn"}</div>
+      <div class="news-meta"><b class="news-lv">${esc(a.lv || "")}</b>${a.topic ? ` · <span>${esc(a.topic)}</span>` : ""} · <span>${a.mine ? "Bài bạn đã dán" : "Bài luyện đọc do SFY biên soạn"}</span></div>
       ${split ? `<div class="news-row news-cols"><span>${L === "zh" ? "中文" : "English"}</span><span>${tlName}</span></div>
         <div class="news-row"><h2 class="news-h ${L}">${newsTokens(a.title, L)}</h2><h2 class="news-h news-trc">${trOf("t")}</h2></div>`
       : `<h2 class="news-h ${L}">${newsTokens(a.title, L)}</h2>${a.sum ? `<p class="news-sum">${esc(a.sum)}</p>` : ""}`}
@@ -3006,6 +3007,7 @@ function histTrack(){
 }
 function render(){
   try{ PronL10n.apply(); }catch(e){}
+  try{ LesL10n.apply(); }catch(e){}
   try{ gateFix(); }catch(e){}
   try{ histTrack(); }catch(e){}
   try{ Route.save(); }catch(e){}
@@ -3803,7 +3805,7 @@ function renderLesson(){
   body = confStepBtns(body, lesson, "les", st);
   return `<div class="page">
     <button class="back pback" data-act="home">← Tất cả bài học</button>
-    <div class="lesson-head"><h2>${esc(lesson.title)}</h2><p>${esc(lesson.scene)} Bạn là người bên phải.</p></div>
+    <div class="lesson-head"><h2>${esc(lesson.title)}</h2><p><span>${esc(lesson.scene)}</span> <span>Bạn là người bên phải.</span></p></div>
     <nav class="steps" aria-label="Các bước">${stepBtns}</nav>
     ${toggles}
     ${phonOn(lang) ? `<p class="phon-hint">${lang==="zh" ? "Bấm vào chữ Hán để nghe chữ đó. Chọn được 1–3 chữ liền nhau để nghe cả cụm, bấm lại để bỏ chọn." : "Phiên âm IPA nằm dưới mỗi từ. Bấm vào một từ để nghe cả từ."}</p>` : ""}

@@ -455,6 +455,8 @@
   "PronEx": "pron",
   "AutoTr": "i18n",
   "PRON_L10N": "data",
-  "PronL10n": "data"
+  "PronL10n": "data",
+  "LES_L10N": "data",
+  "LesL10n": "data"
  }
 }
