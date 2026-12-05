@@ -447,6 +447,8 @@
 "Avatar": "ach",
 "AvFrames": "ach",
 "AvBgs": "ach",
-"Cover": "ach"
+"Cover": "ach",
+"NameColor": "ach",
+"Cropper": "ach"
 }
 }

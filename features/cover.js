@@ -33,21 +33,14 @@ const Cover = {
       <div class="ave-bgs">${AvBgs.COLORS.map(x => `<button data-act="cvset" data-k="scene" data-v="${x.id}" style="--c:${x.id}" aria-pressed="${on("scene", x.id)}" aria-label="Màu ${x.id}"></button>`).join("")}</div>
     </section>`;
   },
+  /* chọn ảnh từ máy → hộp chỉnh khung hình (features/cropper.js) → lưu */
   load(file){
-    if(!file || !/^image\//.test(file.type)){ toast("Hãy chọn một file ảnh."); return; }
-    const url = URL.createObjectURL(file), im = new Image();
-    im.onload = () => {
-      const W = 1200, H = 400, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-      const r = W / H, iw = im.naturalWidth, ih = im.naturalHeight;
-      let sw = iw, sh = iw / r; if(sh > ih){ sh = ih; sw = ih * r; }
-      const g = cv.getContext("2d"); g.imageSmoothingQuality = "high";
-      g.drawImage(im, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, W, H); URL.revokeObjectURL(url);
-      const c = this.get(); c.img = cv.toDataURL("image/jpeg", 0.8); c.kind = "img";
+    Cropper.open(file, {aspect:3, out:[1200,400], q:0.8, title:"Chỉnh khung ảnh bìa"}).then(url => {
+      if(!url) return;
+      const c = this.get(); c.img = url; c.kind = "img";
       try{ saveStore(); toast("✓ Đã đổi ảnh bìa"); }catch(e){ delete c.img; c.kind = "none"; toast("Không lưu được ảnh (bộ nhớ trình duyệt đầy). Hãy thử ảnh khác."); }
       render();
-    };
-    im.onerror = () => { URL.revokeObjectURL(url); toast("Không đọc được ảnh này, hãy thử ảnh khác (JPG, PNG)."); };
-    im.src = url;
+    });
   },
   act(act, el){
     const c = this.get();

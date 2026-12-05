@@ -73,20 +73,14 @@ const Avatar = {
     </section>`;
   },
   /* cắt vuông giữa ảnh, thu về 256×256 */
+  /* chọn ảnh từ máy → hộp chỉnh khung hình (features/cropper.js) → lưu */
   load(file){
-    if(!file || !/^image\//.test(file.type)){ toast("Hãy chọn một file ảnh."); return; }
-    const url = URL.createObjectURL(file), im = new Image();
-    im.onload = () => {
-      const S = 256, c = document.createElement("canvas"); c.width = c.height = S;
-      const m = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - m) / 2, sy = (im.naturalHeight - m) / 2;
-      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, S, S); g.imageSmoothingQuality = "high";
-      g.drawImage(im, sx, sy, m, m, 0, 0, S, S); URL.revokeObjectURL(url);
-      const a = this.get(); a.img = c.toDataURL("image/jpeg", 0.85); a.kind = "img";
+    Cropper.open(file, {aspect:1, round:true, out:[256,256], title:"Chỉnh khung ảnh đại diện"}).then(url => {
+      if(!url) return;
+      const a = this.get(); a.img = url; a.kind = "img";
       try{ saveStore(); toast("✓ Đã đổi ảnh đại diện"); }catch(e){ toast("Không lưu được ảnh (bộ nhớ trình duyệt đầy)."); }
       render();
-    };
-    im.onerror = () => { URL.revokeObjectURL(url); toast("Không đọc được ảnh này, hãy thử ảnh khác (JPG, PNG)."); };
-    im.src = url;
+    });
   },
   act(act, el){
     const a = this.get(), v = el.dataset.v;

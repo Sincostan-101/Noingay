@@ -960,8 +960,9 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 .pk-o.sel i{background:var(--accent);color:#fff;box-shadow:none;animation:pkSel .35s cubic-bezier(.3,1.6,.5,1)}
 </style>
 <link rel="stylesheet" href="features/avatar.css?v=ebb82cd3">
-<link rel="stylesheet" href="features/cover.css?v=1352750b">
-<link rel="stylesheet" href="mobile/mobile.css?v=cddb95b5">
+<link rel="stylesheet" href="features/cover.css?v=bb853a32">
+<link rel="stylesheet" href="features/cropper.css?v=783364c6">
+<link rel="stylesheet" href="mobile/mobile.css?v=e6d6006d">
 </head>
 <body>
 <div class="wrap" id="app" aria-live="polite"></div>
@@ -973,10 +974,12 @@ button.hs-row{cursor:pointer}button.hs-row:hover{border-color:var(--accent)}
 <script src="i18n/strings.js?v=81e14ff2"></script>
 <script src="data/news.js?v=01a71f6a"></script>
 <script src="data/vocab-topics.js?v=7fce3175"></script>
+<script src="features/cropper.js?v=33852035"></script>
 <script src="features/avatar-bgs.js?v=dc26026e"></script>
 <script src="features/avatar-frames.js?v=8a96ad86"></script>
-<script src="features/avatar.js?v=7d8dd377"></script>
-<script src="features/cover.js?v=b81f9e93"></script>
+<script src="features/avatar.js?v=f954b8c6"></script>
+<script src="features/cover.js?v=b6f8f3db"></script>
+<script src="features/name-color.js?v=725d9e5c"></script>
 <script src="features/today.js?v=bc5db332"></script>
 <script src="mobile/mobile.js?v=a0d889ae"></script>
 <script>
@@ -4286,8 +4289,8 @@ function renderProfile(){
           <button class="btn small ghost" data-act="cvedit">🏞️ Chỉnh sửa ảnh bìa</button>
         </div>
       </div>
-      <div class="prof-id"><h2>${esc(v.name || "Người học SFY")}</h2>
-        <div class="vt-name"><label>Tên hiển thị <input data-vt-name data-keep="profname" value="${esc(v.name || "")}" maxlength="24" placeholder="Ví dụ: Minh SFY"></label><button class="btn ghost" data-act="vtname">Lưu tên</button></div></div>
+      <div class="prof-id"><h2><span ${NameColor.attr()}>${esc(v.name || "Người học SFY")}</span></h2>
+        <div class="vt-name"><label>Tên hiển thị <input data-vt-name data-keep="profname" value="${esc(v.name || "")}" maxlength="24" placeholder="Ví dụ: Minh SFY"></label><button class="btn ghost" data-act="vtname">Lưu tên</button></div>${NameColor.picker()}</div>
       <div class="prof-stats">
         <div><b>${nAch}</b><span>thành tựu</span></div>
         <div><b>${v.xp}</b><span>XP · cấp ${lvl.lv}</span></div>
